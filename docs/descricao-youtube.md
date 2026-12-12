@@ -6,7 +6,7 @@ Colar no campo Descrição. Visibilidade: **Não listado**.
 
 IFOMME conecta quem tem o que doar com instituições próximas e verificadas.
 
-Projeto do Hack Brasil 2026, na trilha de Logística & automação.
+Projeto do Hack Brasil 2026, finalista na trilha Cultura & economia criativa.
 
 Aplicativo no ar: https://ifomme.pages.dev
 Sobre o projeto: https://ifomme.pages.dev/sobre
@@ -30,9 +30,10 @@ motivo escrito do lado, então o doador não precisa confiar na ordem: ele vê o
 porquê.
 
 Antes de confirmar, o app mostra o que pode e o que não pode ser doado e
-registra a declaração do doador. Pela Lei 15.224 de 2025, a responsabilidade do
-doador termina na primeira entrega. Depois, a doação tem cinco etapas
-confirmadas por quem recebe, e os dois lados conversam dentro do app.
+registra a declaração do doador. Pela Lei 15.224 de 2025, arts. 16 e 17, em
+doação de alimentos o doador e o intermediário só respondem por dano se houver
+dolo, e a doação não configura relação de consumo. Depois, a doação tem cinco
+etapas confirmadas por quem recebe, e os dois lados conversam dentro do app.
 
 Além de alimento, dá para doar roupa, material escolar, higiene, móveis, horas
 de voluntariado e dinheiro direto na chave Pix da instituição. O IFOMME não
@@ -56,4 +57,4 @@ CAPÍTULOS
 2:25 Acompanhamento da doação e conversa
 2:45 Arquitetura e o que vem depois
 
-#HackBrasil2026 #Logistica #Automacao #SegurancaAlimentar #OpenSource
+#HackBrasil2026 #Cultura #EconomiaCriativa #SegurancaAlimentar #OpenSource

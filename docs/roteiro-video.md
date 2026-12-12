@@ -60,8 +60,8 @@ Tela: aba Doar. Passo 1, as sete categorias. Escolha Alimentos. Passo 2 carrega.
 > Escolhendo alimento, o app abre as regras antes de qualquer coisa: o que pode
 > doar, o que não pode, e a declaração obrigatória do doador. Isso resolve a
 > trava que mais mata doação, que é o medo de responder por um problema
-> sanitário. Pela Lei 15.224 de 2025, a responsabilidade do doador termina na
-> primeira entrega.
+> sanitário. Pela Lei 15.224 de 2025, em doação de alimentos o doador e o
+> intermediário só respondem por dano se houver dolo.
 
 Enquanto fala, preencha: quantidade, tipo de alimento, validade e as caixas da
 declaração.

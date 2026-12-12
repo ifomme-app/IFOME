@@ -63,7 +63,7 @@
       termos: ["responsabilidade", "15.224", "juridic", "processar", "ser processado",
         "passar mal", "intoxic", "advogado", "culpa", "lei"],
       resposta:
-        "Pela Lei 15.224 de 2025, doador e instituição só respondem por dano se houver dolo, e a doação não configura relação de consumo. A responsabilidade do doador termina na primeira entrega. Essa lei revogou a Lei 14.016 de 2020.",
+        "Pela Lei 15.224 de 2025, arts. 16 e 17, em doação de alimentos o doador e o intermediário só respondem por dano se houver dolo, e a doação não configura relação de consumo. Essa lei revogou a Lei 14.016 de 2020.",
     },
     {
       termos: [
