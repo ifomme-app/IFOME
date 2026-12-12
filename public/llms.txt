@@ -52,6 +52,7 @@ Este site é o MVP. Os próximos passos são:
 
 - [Aplicativo](https://ifomme.pages.dev/): a demonstração completa
 - [Sobre](https://ifomme.pages.dev/sobre): o problema, como funciona, a Lei 15.224/2025 e as regras de segurança alimentar
+- [Vídeo tutorial de 40 s](https://ifomme.pages.dev/video/ifomme-tutorial.mp4): da escolha do que doar até a ONG confirmar cada etapa, com legendas em /video/ifomme-tutorial.vtt
 - [Código-fonte](https://github.com/ifomme-app/IFOME): licença MIT
 
 ## Técnica, em uma linha
