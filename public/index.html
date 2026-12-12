@@ -43,6 +43,10 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
 .nav:hover{background:var(--sunk);color:var(--ink)}
 .nav[aria-current="page"]{background:var(--brand-soft);color:var(--brand)}
 .rail .spacer{flex:1}
+a.nav{text-decoration:none}
+.infolinks{display:none;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.infolinks a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.infolinks svg{width:16px;height:16px}
 .mini{font-size:12px;color:var(--muted);padding:8px 12px}
 /* main */
 main{min-width:0;padding-block:20px 100px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -322,6 +326,7 @@ label.chip input{accent-color:var(--brand)}
 @media (max-width:760px){
   .app{grid-template-columns:1fr}
   .rail{display:none}
+  .infolinks{display:flex}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
   .tabbar .nav{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;align-items:center;text-align:center}
   .match{grid-template-columns:auto 1fr}
@@ -337,6 +342,8 @@ label.chip input{accent-color:var(--brand)}
     <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 31S3 22.5 3 12.2A7.7 7.7 0 0 1 17 8a7.7 7.7 0 0 1 14 4.2C31 22.5 17 31 17 31Z" fill="#E11D2E"/></svg><div><b>IFOMME</b><small>Rede de doação de bairro</small></div></div>
     <div id="navD"></div>
     <div class="spacer"></div>
+    <a class="nav" href="/sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Sobre o IFOMME</a>
+    <a class="nav" href="/quem-fez"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg>Quem fez</a>
     <button class="nav" id="fontBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 9 6l5 12M6 14h6M16 18l3-8 3 8M17 16h4"/></svg>Texto maior</button>
   </aside>
 
@@ -349,7 +356,8 @@ label.chip input{accent-color:var(--brand)}
         <button class="iconbtn" id="bell" type="button" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg><span class="dot" id="bellN" hidden>0</span></button>
         <button class="iconbtn" data-go="conta" type="button" aria-label="Minha conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
       </div>
-      <p class="prova">Finalista do Hack Brasil 2026 · Cultura &amp; economia criativa · <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15224.htm">Ler a Lei 15.224/2025</a> · <a href="https://github.com/ifomme-app/IFOME">Ver código no GitHub (MIT)</a> · <a href="/quem-fez">Quem fez</a></p>
+      <nav class="infolinks" aria-label="Sobre o projeto"><a href="/sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Sobre o IFOMME</a><a href="/quem-fez"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg>Quem fez</a></nav>
+      <p class="prova">Finalista do Hack Brasil 2026 · Cultura &amp; economia criativa · <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15224.htm">Ler a Lei 15.224/2025</a> · <a href="https://github.com/ifomme-app/IFOME">Ver código no GitHub (MIT)</a></p>
       <p class="prova" id="ong-parceira">Já cadastramos duas ONGs parceiras, validadas e em operação: <a href="https://www.instagram.com/sejasoldado/" rel="noopener" target="_blank">@sejasoldado</a> e <a href="https://www.instagram.com/lacosdafraternidade/" rel="noopener" target="_blank">@lacosdafraternidade</a>. Temos planos de expansão.</p>
       <p class="demoaviso" role="note">Versão beta · dados de demonstração. Instituições, publicações e números desta tela são fictícios.</p>
       <section id="view"><div class="panel"><h1>IFOMME: doe o que sobra para quem precisa, perto de você</h1><p>O IFOMME liga quem quer ajudar às ONGs do próprio bairro. Dá para doar alimentos, roupas, material escolar, higiene, móveis ou horas de voluntariado. Quem quiser também pode fazer um Pix direto para a ONG.</p><p>Funciona como uma rede social do bairro: no mural, as ONGs contam o que fizeram, chamam para mutirões e eventos, e a comunidade segue, apoia e compartilha.</p><p>Cada ONG recebe uma nota de compatibilidade com o motivo escrito ao lado. A ONG confirma cada etapa: doação registrada, ONG confirmou, coleta ou entrega, recebida e impacto relatado. Antes de entrar na rede, ela passa por uma inspeção de 8 itens.</p><p>Não precisa de login. Escolha o perfil na primeira tela: quero doar, represento uma ONG ou sou inspetor.</p><p>Na trilha Cultura &amp; economia criativa, o mural e os mutirões culturais da comunidade transformam a doação em evento cultural e comunitário do bairro.</p><p><a href="/sobre">Como funciona e o que diz a Lei 15.224/2025</a> · <a href="/llms.txt">Guia para agentes</a> · <a href="https://github.com/ifomme-app/IFOME">Código-fonte</a></p><p class="muted">Carregando dados do IFOMME…</p></div></section>
