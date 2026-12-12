@@ -2,12 +2,23 @@
 
 **Doe o que sobra para quem precisa, perto de você.**
 
-Projeto do [Hack Brasil 2026](https://hackbrasil.com), trilha de logística e automação.
+Finalista do [Hack Brasil 2026](https://hackbrasil.com) na trilha **Cultura & economia criativa**.
 
 - **Aplicativo:** https://ifomme.pages.dev
 - **Sobre o projeto:** https://ifomme.pages.dev/sobre
 
 O aplicativo abre direto na raiz. Não existe página intermediária.
+
+## Por que Cultura & economia criativa
+
+O IFOMME é uma comunidade criativa de bairro. A doação não fica num formulário: ela circula.
+
+- **Mural de ações:** a ONG conta o que fez (ação realizada, agradecimento), pede o que precisa e chama para eventos.
+- **Mutirões e eventos:** quem quer ajudar responde "Vou participar" e doa o próprio tempo, em oficinas, mutirões e atividades da ONG.
+- **Seguir e compartilhar:** a pessoa segue as ONGs do bairro, apoia as publicações e compartilha, e a doação vira conversa na comunidade.
+- **Jornada:** missões e níveis transformam o hábito de doar em participação contínua.
+
+Próximo passo: vídeos curtos das ações das ONGs, com link direto para doar.
 
 ## O problema
 

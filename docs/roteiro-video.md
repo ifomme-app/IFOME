@@ -1,5 +1,7 @@
 # Roteiro do vídeo
 
+> Atualização de 12/12/2026: este é o roteiro do vídeo da fase online, que cita a trilha de logística e automação. Na final, o IFOMME concorre em **Cultura & economia criativa**.
+
 **Um vídeo só, de até 3 minutos.** O mesmo link serve para o painel de créditos e
 para o formulário de submissão.
 

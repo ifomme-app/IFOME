@@ -43,6 +43,8 @@ Roteirização de coletas por voluntário, relatório de impacto para o doador e
 
 ## Trilha
 
+> Atualização de 12/12/2026: o IFOMME foi para a final na trilha **Cultura & economia criativa**. O texto abaixo é o registro da submissão de 30/11.
+
 ```
 Logística & automação
 ```
