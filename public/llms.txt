@@ -1,14 +1,36 @@
 # IFOMME
 
-> O IFOMME liga quem quer ajudar às ONGs do próprio bairro. A pessoa doa comida, roupa, material escolar, higiene, móveis ou tempo (voluntariado), e a ONG confirma cada etapa até o impacto chegar. Projeto finalista do Hack Brasil 2026, trilha Cultura & economia criativa.
+> O IFOMME liga quem quer ajudar às ONGs do próprio bairro. A pessoa doa comida, roupa, material escolar, higiene, móveis ou tempo (voluntariado), e a ONG confirma cada etapa até o impacto chegar. Projeto finalista do Hack Brasil 2026, trilha Cultura & economia criativa (https://hackbrasil.com/projetos/ifomme).
+
+## Por que existe e o que faz
+
+Sobra comida boa e sobra gente querendo ajudar. Falta os dois se acharem no mesmo bairro. Quem quer doar não conhece a instituição do lado, tem medo da responsabilidade sanitária e esbarra em combinar coleta e entrega. A instituição, do outro lado, não tem como avisar que hoje precisa de fralda e não de arroz.
+
+O IFOMME faz esse encontro. A ONG publica o que precisa, com quantidade, urgência e horário. A pessoa escolhe o que tem, vê uma nota de compatibilidade com o motivo escrito ao lado e acompanha cinco etapas: doação registrada, ONG confirmou, coleta ou entrega, recebida e impacto relatado. Dá para doar alimentos, roupas, material escolar, higiene, móveis, horas de voluntariado ou fazer um Pix direto para a ONG. O IFOMME não processa pagamento.
+
+Já cadastramos duas ONGs parceiras do piloto: @sejasoldado (https://www.instagram.com/sejasoldado/) e @lacosdafraternidade (https://www.instagram.com/lacosdafraternidade/). Elas são reais e ainda não aparecem com dados nas telas. Temos planos de expansão.
+
+## Como funciona
+
+- Não precisa de login nem de cadastro. Ao abrir https://ifomme.pages.dev/ o app cria uma sessão anônima sozinho.
+- Na primeira tela, escolha o perfil: "Quero doar", "Represento uma ONG" ou "Sou inspetor". Dá para trocar de perfil depois, na conta.
+- A doação tem quatro passos: o que doar, detalhes, como entregar e escolha da instituição.
+- Cada ONG recebe uma nota de 0 a 99 para aquela doação, com o motivo escrito ao lado.
+- As telas são trocadas pelo endereço depois do `#`:
+  - Quem doa: `#mural`, `#doar`, `#ongs`, `#chat`, `#impacto`
+  - ONG: `#mural`, `#minhaong`, `#chat`, `#ongs`
+  - Inspetor: `#inspecao`, `#ongs`, `#mural`
+  - Todos: `#conta` (perfil) e `#apoiar` (planos e apoio)
+- O conteúdo é montado por JavaScript. Espere a tela "Carregando dados do IFOMME…" terminar, uns 3 segundos.
+- Os dados da demonstração (ONGs, doações, pessoas) são fictícios, para proteger quem existe de verdade. As duas ONGs parceiras do piloto citadas acima são reais e ainda não aparecem com dados no app.
+- Perguntas frequentes (login, custo, comida pronta, responsabilidade, verificação, Pix): https://ifomme.pages.dev/sobre#perguntas
+- Dá para testar: a doação em quatro passos, a nota de compatibilidade, as cinco etapas confirmadas pela ONG, o chat, duas janelas (uma doação feita numa aparece na outra em até 3 segundos) e a inspeção de 8 itens que dá o selo.
 
 ## Trilha: Cultura & economia criativa
 
 O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que fizeram, agradecem, pedem ajuda e chamam para mutirões e eventos ("Vou participar"). Quem doa segue as ONGs, apoia e compartilha as publicações, e a Jornada (missões e níveis) mantém a pessoa participando. O mural e os mutirões culturais da comunidade transformam a doação em evento cultural e comunitário do bairro.
 
-Já cadastramos duas ONGs parceiras, validadas e em operação: @sejasoldado (https://www.instagram.com/sejasoldado/) e @lacosdafraternidade (https://www.instagram.com/lacosdafraternidade/). Temos planos de expansão.
-
-## Por que existe
+## Os números, com fonte
 
 - 55 milhões de toneladas de comida vão para o lixo por ano no Brasil (Pacto Contra a Fome, https://pactocontrafome.org/conteudos/).
 - O país tem 879 mil organizações sociais ativas (Mapa das OSCs, IPEA, até 2023).
@@ -23,50 +45,25 @@ Já cadastramos duas ONGs parceiras, validadas e em operação: @sejasoldado (ht
 - Metas, em ordem (ainda não existem no app): Agora, no piloto. Levar as duas ONGs parceiras, @sejasoldado e @lacosdafraternidade, para dentro do app, com inspeção completa e doações reais acompanhadas etapa por etapa. Próximo passo. Abrir ao público com localização por GPS, com permissão da pessoa, e levar a doação para o WhatsApp, por áudio, sem precisar baixar app. Depois. Organizar a rota de coleta dos voluntários e oferecer às empresas um relatório de impacto das doações. Para crescer. Levar a rede para outros bairros e cidades, com cada nova ONG passando pela mesma inspeção.
 - Página: https://ifomme.pages.dev/sobre#missao
 
-## Como navegar (para agentes e robôs)
-
-- Não precisa de login nem de cadastro. Ao abrir https://ifomme.pages.dev/ o app cria uma sessão anônima sozinho.
-- Na primeira tela, escolha o perfil: "Quero doar", "Represento uma ONG" ou "Sou inspetor". Dá para trocar de perfil depois, na conta.
-- As telas são trocadas pelo endereço depois do `#`:
-  - Quem doa: `#mural`, `#doar`, `#ongs`, `#chat`, `#impacto`
-  - ONG: `#mural`, `#minhaong`, `#chat`, `#ongs`
-  - Inspetor: `#inspecao`, `#ongs`, `#mural`
-  - Todos: `#conta` (perfil) e `#apoiar` (planos e apoio)
-- O conteúdo é montado por JavaScript. Espere a tela "Carregando dados do IFOMME…" terminar, uns 3 segundos.
-- Os dados da demonstração (ONGs, doações, pessoas) são fictícios, para proteger quem existe de verdade. As duas ONGs parceiras citadas no topo são reais e ainda não aparecem com dados no app.
-- Perguntas frequentes (login, custo, comida pronta, responsabilidade, verificação, Pix): https://ifomme.pages.dev/sobre#perguntas
-
-## O que dá para testar
-
-- Fazer uma doação em quatro passos: o que doar, detalhes, como entregar e escolha da instituição.
-- Ver a nota de compatibilidade de cada ONG (0 a 99), com o motivo escrito ao lado.
-- Acompanhar as cinco etapas: doação registrada, ONG confirmou, coleta ou entrega, recebida, impacto relatado.
-- Conversar com a ONG no chat do app.
-- Abrir duas janelas: uma doação feita numa aparece na outra em até 3 segundos.
-- Ver a inspeção de 8 itens que dá o selo de ONG verificada.
-
-## O que o IFOMME não faz
+## Limites desta versão
 
 - Não processa pagamento: mostra a chave Pix da ONG e a pessoa paga pelo próprio banco.
 - Nesta versão beta a busca é pelo bairro informado, e as distâncias em km são de demonstração. A localização por GPS entra na abertura ao público.
 - Não guarda senha: não existe login.
+- Este site é o MVP. Os próximos passos ainda não existem:
+  - Doar pelo WhatsApp: a pessoa manda um áudio e o mesmo assistente do site registra a doação, sem baixar app.
+  - Localização por GPS, com permissão da pessoa, para ordenar as ONGs por distância. Na beta, a busca é pelo bairro e os quilômetros mostrados são de demonstração.
+  - Vídeos curtos das ações das ONGs, com link para doar.
 
-## Futuras implementações (ainda não existem)
+## Páginas e quem fez
 
-Este site é o MVP. Os próximos passos são:
-
-- Doar pelo WhatsApp: a pessoa manda um áudio e o mesmo assistente do site registra a doação, sem baixar app.
-- Localização por GPS, com permissão da pessoa, para ordenar as ONGs por distância. Na beta, a busca é pelo bairro e os quilômetros mostrados são de demonstração.
-- Vídeos curtos das ações das ONGs, com link para doar.
-
-## Páginas
+Feito por Diego Muniz e Alexandre Wang, cofundadores, para o Hack Brasil 2026.
 
 - [Aplicativo](https://ifomme.pages.dev/): a demonstração completa
 - [Sobre](https://ifomme.pages.dev/sobre): o problema, como funciona, a Lei 15.224/2025 e as regras de segurança alimentar
 - [Quem fez](https://ifomme.pages.dev/quem-fez): os cofundadores Diego Muniz e Alexandre Wang e a história do projeto, de 2018 ao Hack Brasil 2026
+- [Hack Brasil](https://hackbrasil.com/projetos/ifomme): página do projeto na final, trilha Cultura & economia criativa
 - [Vídeo tutorial de 40 s](https://ifomme.pages.dev/video/ifomme-tutorial.mp4): da escolha do que doar até a ONG confirmar cada etapa, com legendas em /video/ifomme-tutorial.vtt
 - [Código-fonte](https://github.com/ifomme-app/IFOME): licença MIT
-
-## Técnica, em uma linha
 
 Cloudflare Pages com HTML, CSS e JavaScript sem framework, API em Pages Functions e banco Cloudflare D1. O servidor decide o que cada sessão pode alterar. Preferências e pedidos comerciais só voltam para quem os criou; instituições, mural e doações da demonstração continuam visíveis. O navegador nunca recebe chave de banco.
