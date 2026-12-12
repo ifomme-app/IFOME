@@ -333,7 +333,7 @@ label.chip input{accent-color:var(--brand)}
     <div id="navD"></div>
     <div class="spacer"></div>
     <button class="nav" id="fontBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 9 6l5 12M6 14h6M16 18l3-8 3 8M17 16h4"/></svg>Texto maior</button>
-    <div class="mini">Demonstração com dados fictícios</div>
+    <div class="mini">Versão beta · dados de demonstração</div>
   </aside>
 
   <main>
@@ -346,7 +346,7 @@ label.chip input{accent-color:var(--brand)}
         <button class="iconbtn" data-go="conta" type="button" aria-label="Minha conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
       </div>
       <p class="prova">Finalista do Hack Brasil 2026 · Cultura &amp; economia criativa · <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15224.htm">Baseado na Lei 15.224/2025</a> · <a href="https://github.com/ifomme-app/IFOME">Código aberto (MIT)</a></p>
-      <p class="demoaviso" role="note">Dados de demonstração. As instituições, as publicações e os números desta tela, como quilos, marmitas e notas de inspeção, são fictícios.</p>
+      <p class="demoaviso" role="note">Versão beta · dados de demonstração. Instituições, publicações e números desta tela são fictícios.</p>
       <section id="view"><div class="panel"><h1>IFOMME: doe o que sobra para quem precisa, perto de você</h1><p>O IFOMME liga quem quer ajudar às ONGs do próprio bairro. Dá para doar alimentos, roupas, material escolar, higiene, móveis ou horas de voluntariado. Quem quiser também pode fazer um Pix direto para a ONG.</p><p>Funciona como uma rede social do bairro: no mural, as ONGs contam o que fizeram, chamam para mutirões e eventos, e a comunidade segue, apoia e compartilha.</p><p>Cada ONG recebe uma nota de compatibilidade com o motivo escrito ao lado. A ONG confirma cada etapa: doação registrada, ONG confirmou, coleta ou entrega, recebida e impacto relatado. Antes de entrar na rede, ela passa por uma inspeção de 8 itens.</p><p>Não precisa de login. Escolha o perfil na primeira tela: quero doar, represento uma ONG ou sou inspetor. Os dados desta demonstração são fictícios.</p><p><a href="/sobre">Como funciona e o que diz a Lei 15.224/2025</a> · <a href="/llms.txt">Guia para agentes</a> · <a href="https://github.com/ifomme-app/IFOME">Código-fonte</a></p><p class="muted">Carregando dados do IFOMME…</p></div></section>
     </div>
   </main>
@@ -537,7 +537,7 @@ const MODO={coleta:"Coleta em casa",entrega:"Doador leva até a instituição",p
 const NEXT=["Confirmar doação","Coleta ou entrega combinada","Marcar como recebida","Relatar impacto"];
 const sameB=o=>state.local&&String(o.bairro||"").toLowerCase().trim()===state.local.toLowerCase().trim()?1:0;
 const near=(a,b)=>(sameB(b)-sameB(a))||((a.km||99)-(b.km||99));
-const dist=o=>esc(o.bairro||"");
+const dist=o=>o.km?o.km.toFixed(1).replace(".",",")+" km":esc(o.bairro);
 function putMap(col,docId,field,key,val){const cur=MAPS[col][docId]||{};MAPS={...MAPS,[col]:{...MAPS[col],[docId]:{...cur,[field]:{...(cur[field]||{}),[key]:val}}}};
  if(db&&uid){const k=col+"/"+docId,create=!known.has(k);known.add(k);const body={[field]:{[key]:val}};wq[k]=(wq[k]||Promise.resolve()).then(()=>W(create?db.doc(k).set(body):db.doc(k).update(body)))}}
 function recOk(r,ong){const a=APR[r];return (!!a&&(a.tipo==="equipe"||(a.tipo==="ong"&&a.ong===ong)))||(r===meKey()&&(isAdmin||!db))}
@@ -733,7 +733,7 @@ function score(o,w){
   if(n){s+=40;why.push("Precisa de "+n.i.toLowerCase());if(n.urg){s+=15;why.push("Urgente")}}
   else if(o.aceita.includes(w.cat)){s+=25;why.push("Aceita essa categoria")}
   else return null;
-  if(sameB(o)){s+=25;why.push("No seu bairro")}else if(o.km){s+=Math.max(0,25-o.km*1.6);why.push(o.bairro||"Outro bairro")}else{s+=8;why.push(o.bairro)}
+  if(sameB(o)){s+=25;why.push("No seu bairro")}else if(o.km){s+=Math.max(0,25-o.km*1.6);why.push(o.km.toFixed(1).replace(".",",")+" km")}else{s+=8;why.push(o.bairro)}
   s+=o.status==="verificado"?20:o.status==="inspecao"?8:0;
   if(w.modo==="coleta"&&o.coleta){s+=5;why.push("Faz coleta")}
   return {o,s:Math.min(99,Math.round(s)),why};
@@ -774,7 +774,7 @@ function vOngs(){
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-open="indicar">Indicar uma ONG</button><button class="btn" data-open="cadastrar">Cadastrar minha ONG</button></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="chips">${causas.map(c=>`<button class="chip" data-causa="${esc(c)}" aria-pressed="${state.causa===c}">${c==="todas"?"Todas as causas":esc(c)}</button>`).join("")}</div>
    <label style="display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;margin-left:auto"><input type="checkbox" id="soV" ${state.soVerif?"checked":""}> Só verificadas</label></div>
-  <div class="ongs">${os.map(o=>`<article class="ong"><div class="phead">${av(o)}<div class="who"><h3>${esc(o.nome)}</h3><span class="meta">${esc(o.causa)} · ${esc(o.bairro)}</span></div></div>
+  <div class="ongs">${os.map(o=>`<article class="ong"><div class="phead">${av(o)}<div class="who"><h3>${esc(o.nome)}</h3><span class="meta">${esc(o.causa)} · ${esc(o.bairro)}${o.km?" · "+dist(o):""}</span></div></div>
    <div>${status(o)} <span class="pill p-neutral num">${o.indic} indicações</span></div>
    ${o.needs.map(n=>`<div><div style="display:flex;justify-content:space-between;font-size:13px;gap:8px"><span>${esc(n.i)}${n.urg?' <span class="pill p-crit">urgente</span>':""}</span><span class="num muted">${pct(n.q,n.m)}%</span></div><div class="bar ${n.urg?"urg":""}" style="margin-top:5px"><i style="width:${pct(n.q,n.m)}%"></i></div></div>`).join("")}
    <div class="foot"><button class="btn sm" data-quick="${o.id}|${o.needs[0].c}">Doar</button><button class="btn sm ghost" data-chat="${o.id}">Conversar</button><button class="btn sm ghost" data-ong="${o.id}">Ver perfil</button><button class="btn sm ghost" data-follow="${o.id}" aria-pressed="${follows.has(o.id)}">${follows.has(o.id)?"Seguindo":"Seguir"}</button></div></article>`).join("")||'<div class="panel muted">Nenhuma ONG encontrada. Limpe a busca ou os filtros.</div>'}</div>`;

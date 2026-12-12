@@ -37,7 +37,7 @@ O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que
 ## O que o IFOMME não faz
 
 - Não processa pagamento: mostra a chave Pix da ONG e a pessoa paga pelo próprio banco.
-- Não usa GPS: a busca é por bairro.
+- Nesta versão beta a busca é pelo bairro informado, e as distâncias em km são de demonstração. A localização por GPS entra na abertura ao público.
 - Não guarda senha: não existe login.
 
 ## Futuras implementações (ainda não existem)
@@ -45,7 +45,7 @@ O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que
 Este site é o MVP. Os próximos passos são:
 
 - Doar pelo WhatsApp: a pessoa manda um áudio e o mesmo assistente do site registra a doação, sem baixar app.
-- Localização opcional, com permissão da pessoa, para ordenar as ONGs por distância. Hoje a busca é pelo bairro informado.
+- Localização por GPS, com permissão da pessoa, para ordenar as ONGs por distância. Na beta, a busca é pelo bairro e os quilômetros mostrados são de demonstração.
 - Vídeos curtos das ações das ONGs, com link para doar.
 
 ## Páginas
