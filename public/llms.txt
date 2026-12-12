@@ -15,7 +15,7 @@ O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que
 
 ## Como navegar (para agentes e robôs)
 
-- Não precisa de login nem de cadastro. Ao abrir https://ifomme.pages.dev/ o app cria uma sessão anônima sozinho.
+- Para acompanhar as doações, o app abre uma conta nesta visita, sem e-mail e sem senha. Não há tela de cadastro.
 - Na primeira tela, escolha o perfil: "Quero doar", "Represento uma ONG" ou "Sou inspetor". Dá para trocar de perfil depois, na conta.
 - Para ver a área da ONG ou do inspetor sem aprovação da equipe, use "Ver a área da ONG" ou "Ver a área do inspetor". É só leitura, sobre os dados fictícios já cadastrados: não altera, não apaga, não aprova e não concede selo. Doações e conversas de outras pessoas não aparecem nessa vista.
 - As telas são trocadas pelo endereço depois do `#`:
@@ -52,13 +52,13 @@ Este site é o MVP. Os próximos passos são:
 ## Perguntas frequentes
 
 - Posso doar comida pronta? Pode, se for refeição preparada ou excedente que não foi vendido e ainda está seguro para consumo, dentro da validade. Não pode resto que já foi servido ou manipulado por quem consumiu, nem produto vencido. Na hora de doar alimento, o app pede quem está doando, o tipo, a validade e uma declaração.
-- O IFOMME cobra algo? Não cobra para doar nem para a instituição usar o aplicativo, e não processa pagamento. Na categoria dinheiro, mostra a chave Pix da instituição e a pessoa paga pelo próprio banco. Na tela Planos e apoio, os valores são hipóteses em teste: o botão só registra interesse e nenhuma cobrança é feita.
+- O IFOMME cobra algo? Doar e receber pelo IFOMME é gratuito para pessoas e para as ONGs. O IFOMME não processa pagamento: o Pix vai direto no banco de quem doa. Os planos existem para empresas que querem ser parceiras e ganhar o selo IFOMME. O selo e os planos só começam a valer quando o projeto estiver pronto e validado. Por enquanto, a tela de planos só registra o interesse da empresa.
 - Como a ONG é verificada? A instituição passa por uma inspeção de 8 itens antes de receber o selo de verificada. O resultado fica visível ao lado do nome: verificada, em inspeção ou aguardando inspeção. O selo pede pelo menos 80 pontos e a visita presencial.
 - Quem pode doar? Alimentos podem ser doados por pessoa física, supermercado, restaurante, bar, padaria, lanchonete, hospital, cooperativa ou indústria alimentícia. Além de comida, dá para doar roupa, material escolar, higiene, móveis, horas de voluntariado ou um Pix direto para a instituição.
 - Como a doação chega na instituição? No terceiro passo a pessoa escolhe coleta em casa, levar até a instituição ou deixar num ponto de coleta. Depois a doação tem cinco etapas, confirmadas por quem recebe: registrada, a instituição confirmou, coleta ou entrega, recebida e impacto relatado.
-- Preciso criar uma conta? Não. Não existe login nem senha. Ao abrir o site, o aplicativo cria uma sessão anônima. Na primeira tela a pessoa escolhe se quer doar, representar uma ONG ou atuar como inspetor. Representar uma ONG ou inspecionar, nesta demonstração, pede aprovação da equipe. Dá para ver esses painéis em só leitura, sem aprovar nem conceder selo.
+- Preciso criar uma conta? Sim, para acompanhar as suas doações. Nesta versão o app abre essa conta sozinho, sem e-mail e sem senha, quando você entra no site. Quem representa uma ONG ou atua como inspetor pede aprovação da equipe.
 - Que dados o IFOMME guarda? Para usar, o aplicativo não pede nome, e-mail nem senha. A sessão fica num cookie que o JavaScript da página não lê. Preferências, pedidos de contato, doações e conversas só voltam para quem participa. Os dados de instituições e publicações desta demonstração são fictícios. A busca desta versão é pelo bairro informado; o GPS ainda não existe.
-- A lei protege qualquer doação? Não. Pela Lei 15.224/2025, a doação de alimentos só gera responsabilidade civil se houver dolo, e não configura relação de consumo. Roupa, higiene e as outras categorias não entram nessa proteção.
+- A lei protege qualquer doação? Não. A Lei 15.224/2025 vale para doação de alimentos. O doador e a instituição que recebe só respondem civilmente por dano causado por esses alimentos se houver dolo, e a doação não configura relação de consumo (arts. 16 e 17). A instituição que recebe, o banco de alimentos e quem entrega direto a quem consome precisam de profissional habilitado para atestar a qualidade nutricional e sanitária dos alimentos, na forma de regulamento (art. 14, § 1º). Roupa e as outras categorias não entram nessa lei.
 
 ## Páginas
 
