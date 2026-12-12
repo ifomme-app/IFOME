@@ -8,9 +8,9 @@ O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que
 
 ## Por que existe
 
-- 55 milhões de toneladas de comida vão para o lixo por ano no Brasil (Pacto Contra a Fome).
+- 55 milhões de toneladas de comida vão para o lixo por ano no Brasil (Pacto Contra a Fome, https://pactocontrafome.org/conteudos/).
 - O país tem 879 mil organizações sociais ativas (Mapa das OSCs, IPEA, até 2023).
-- Os brasileiros doaram R$ 24 bilhões em 2024, mas a parcela de quem doa caiu de 75% para 67% (Pesquisa Doação Brasil).
+- Em 2024 os brasileiros doaram R$ 24,3 bilhões. Quem doa bens caiu de 75% para 67%; no geral, os doadores foram de 84% para 78% (Pesquisa Doação Brasil, IDIS, https://www.idis.org.br/pesquisa-doacao-brasil-volume-de-doacoes-individuais-no-brasil-chega-a-r243-bilhoes-em-2024/).
 - Tem ONG de sobra e gente querendo ajudar. Falta os dois se acharem no mesmo bairro.
 
 ## Como navegar (para agentes e robôs)
@@ -57,4 +57,4 @@ Este site é o MVP. Os próximos passos são:
 
 ## Técnica, em uma linha
 
-Cloudflare Pages com HTML, CSS e JavaScript sem framework, API em Pages Functions e banco Cloudflare D1. O servidor decide o que cada sessão pode ver, e o navegador nunca recebe chave de banco.
+Cloudflare Pages com HTML, CSS e JavaScript sem framework, API em Pages Functions e banco Cloudflare D1. O servidor decide o que cada sessão pode alterar. Preferências e pedidos comerciais só voltam para quem os criou; instituições, mural e doações da demonstração continuam visíveis. O navegador nunca recebe chave de banco.
