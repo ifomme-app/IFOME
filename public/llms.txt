@@ -1,0 +1,40 @@
+# IFOMME
+
+> O IFOMME liga quem quer ajudar às ONGs do próprio bairro. A pessoa doa comida, roupa, material escolar, higiene, móveis, voluntariado ou Pix, e a ONG confirma cada etapa até o impacto chegar. Projeto finalista do Hack Brasil 2026, trilha Cultura & economia criativa.
+
+## Como navegar (para agentes e robôs)
+
+- Não precisa de login nem de cadastro. Ao abrir https://ifomme.pages.dev/ o app cria uma sessão anônima sozinho.
+- Na primeira tela, escolha o perfil: "Quero doar", "Represento uma ONG" ou "Sou inspetor". Dá para trocar de perfil depois, na conta.
+- As telas são trocadas pelo endereço depois do `#`:
+  - Quem doa: `#mural`, `#doar`, `#ongs`, `#chat`, `#impacto`
+  - ONG: `#mural`, `#minhaong`, `#chat`, `#ongs`
+  - Inspetor: `#inspecao`, `#ongs`, `#mural`
+  - Todos: `#conta` (perfil) e `#apoiar` (planos e apoio)
+- O conteúdo é montado por JavaScript. Espere a tela "Carregando dados do IFOMME…" terminar, uns 3 segundos.
+- Os dados da demonstração (ONGs, doações, pessoas) são fictícios, para proteger quem existe de verdade.
+
+## O que dá para testar
+
+- Fazer uma doação em quatro passos: o que doar, detalhes, como entregar e escolha da instituição.
+- Ver a nota de compatibilidade de cada ONG (0 a 99), com o motivo escrito ao lado.
+- Acompanhar as cinco etapas: doação registrada, ONG confirmou, coleta ou entrega, recebida, impacto relatado.
+- Conversar com a ONG no chat do app.
+- Abrir duas janelas: uma doação feita numa aparece na outra em até 3 segundos.
+- Ver a inspeção de 8 itens que dá o selo de ONG verificada.
+
+## O que o IFOMME não faz
+
+- Não processa pagamento: mostra a chave Pix da ONG e a pessoa paga pelo próprio banco.
+- Não usa GPS: a busca é por bairro.
+- Não guarda senha: não existe login.
+
+## Páginas
+
+- [Aplicativo](https://ifomme.pages.dev/): a demonstração completa
+- [Sobre](https://ifomme.pages.dev/sobre): o problema, como funciona, a Lei 15.224/2025 e as regras de segurança alimentar
+- [Código-fonte](https://github.com/ifomme-app/IFOME): licença MIT
+
+## Técnica, em uma linha
+
+Cloudflare Pages com HTML, CSS e JavaScript sem framework, API em Pages Functions e banco Cloudflare D1. O servidor decide o que cada sessão pode ver, e o navegador nunca recebe chave de banco.
