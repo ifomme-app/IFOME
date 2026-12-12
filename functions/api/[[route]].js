@@ -17,9 +17,19 @@
  * sessão anônima. O cookie identifica a visita; não autoriza a mudar dados
  * de outra pessoa nem a apagar o que é compartilhado.
  *
+ * Leitura:
+ *   - chats: só quem participa (a própria sessão, a ONG daquela conversa
+ *     ou a equipe)
+ *   - doacoes: a própria sessão, a ONG que recebe ou a equipe
+ *   - leads: a própria sessão ou a equipe
+ *   - instituições, mural e aprovações seguem visíveis: o app precisa deles
+ *     para o mural e para saber quem pode avançar uma etapa
+ *
  * Escrita:
  *   - me, perfis, chats, doacoes, receb e leads: só no documento da própria
  *     sessão (a equipe da tabela admins também pode)
+ *   - chats: resposta em nome da ONG só se a sessão for a ONG aprovada
+ *     daquela conversa
  *   - ongs: cadastro novo fica pendente; recomendação só soma 1 em indic;
  *     o restante é da ONG aprovada, do inspetor aprovado ou da equipe
  *   - posts: publica e apaga quem representa aquela ONG, ou a equipe
@@ -234,10 +244,39 @@ function limpar(valor, profundidade = 0) {
   throw new HttpErro("Tipo de valor não aceito.", 400);
 }
 
-async function lerCorpo(request) {
+/** Lê o corpo parando no limite, mesmo sem Content-Length. */
+async function lerTextoLimitado(request) {
   const anunciado = Number(request.headers.get("content-length") || 0);
   if (Number.isFinite(anunciado) && anunciado > MAX_CORPO) throw new HttpErro("Corpo grande demais.", 413);
-  const texto = await request.text();
+  if (!request.body) return "";
+  const leitor = request.body.getReader();
+  const partes = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await leitor.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_CORPO) {
+      try {
+        await leitor.cancel();
+      } catch {
+        /* o limite já foi ultrapassado */
+      }
+      throw new HttpErro("Corpo grande demais.", 413);
+    }
+    partes.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const parte of partes) {
+    bytes.set(parte, offset);
+    offset += parte.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+async function lerCorpo(request) {
+  const texto = await lerTextoLimitado(request);
   if (texto.length > MAX_CORPO) throw new HttpErro("Corpo grande demais.", 413);
   let corpo;
   try {
@@ -448,6 +487,67 @@ function indicValido(atual, corpo) {
   return typeof n === "number" && Number.isInteger(n) && n === atualN + 1 && n >= 0 && n <= 100000;
 }
 
+function ongDoPapel(papel) {
+  return papel && papel.tipo === "ong" && typeof papel.ong === "string" ? papel.ong : null;
+}
+
+/** Conversa só volta para o doador, para a ONG daquele fio ou para a equipe. */
+function chatVisivel(id, data, uid, admin, papel) {
+  if (admin || id === uid) return data || {};
+  const ongId = ongDoPapel(papel);
+  const saida = {};
+  const threads = data && data.threads;
+  if (ongId && ehObjetoSimples(threads) && ehObjetoSimples(threads[ongId])) {
+    saida.threads = { [ongId]: threads[ongId] };
+  }
+  const replies = data && data.replies;
+  if (ehObjetoSimples(replies)) {
+    const meus = {};
+    for (const chave of Object.keys(replies)) {
+      const i = chave.indexOf("|");
+      if (i < 1) continue;
+      const dono = chave.slice(0, i);
+      const ong = chave.slice(i + 1);
+      if (dono === uid || (ongId && ong === ongId)) meus[chave] = replies[chave];
+    }
+    if (Object.keys(meus).length) saida.replies = meus;
+  }
+  return Object.keys(saida).length ? saida : null;
+}
+
+/** Doação só volta para quem doou, para a ONG que recebe ou para a equipe. */
+function doacaoVisivel(id, data, uid, admin, papel) {
+  if (admin || id === uid) return data || {};
+  const ongId = ongDoPapel(papel);
+  if (!ongId || !ehObjetoSimples(data && data.items)) return null;
+  const items = {};
+  for (const chave of Object.keys(data.items)) {
+    const item = data.items[chave];
+    if (item && item.ong === ongId) items[chave] = item;
+  }
+  return Object.keys(items).length ? { items } : null;
+}
+
+/** Resposta no chat só entra se a sessão for a ONG aprovada daquela conversa. */
+function validarConversa(corpo, admin, papel) {
+  if (admin || !corpo) return;
+  for (const chave of Object.keys(corpo)) {
+    if (chave !== "threads" && chave !== "replies") {
+      throw new HttpErro("Campo não permitido nesta conversa.", 403);
+    }
+  }
+  if (!corpo.replies) return;
+  const ongId = ongDoPapel(papel);
+  if (!ongId) throw new HttpErro("Só a instituição responde neste chat.", 403);
+  if (!ehObjetoSimples(corpo.replies)) throw new HttpErro("Resposta inválida.", 400);
+  for (const chave of Object.keys(corpo.replies)) {
+    const i = chave.indexOf("|");
+    if (i < 1 || chave.slice(i + 1) !== ongId) {
+      throw new HttpErro("Sem permissão nesta conversa.", 403);
+    }
+  }
+}
+
 async function lerColecao(db, nome, uid, admin) {
   if (nome === "me") {
     const { results } = await db.prepare("select id, data from user_data where uid = ?").bind(uid).all();
@@ -503,8 +603,10 @@ async function decidir(db, uid, nome, id, metodo, corpo, cache) {
   const admin = await adminDe(db, uid, cache);
 
   if (nome === "me" || POR_USUARIO.has(nome)) {
-    if (id !== uid && !admin) throw new HttpErro("Este documento não é seu.", 403);
+    // Em "me" o dono é o cookie; o id é "prefs" ou uma doação antiga, não o uid.
+    if (nome !== "me" && id !== uid && !admin) throw new HttpErro("Este documento não é seu.", 403);
     if (metodo === "DELETE") return APAGAR;
+    if (nome === "chats") validarConversa(corpo, admin, admin ? null : await papelDe(db, uid, cache));
     let dados = corpo;
     if (metodo === "PATCH") {
       const atual = await lerDocumento(db, nome, id, uid);
@@ -633,10 +735,19 @@ export async function onRequest(context) {
       const nome = partes[1];
       if (nome !== "me" && !COLECOES.has(nome)) return erro("Coleção desconhecida.", 404, cabecalhos);
       const linhas = await lerColecao(db, nome, uid, POR_DONO.has(nome) ? await adminDe(db, uid, cache) : false);
-      return json(
-        { docs: linhas.map((l) => ({ id: l.id, data: analisar(l.data) })) },
-        { headers: cabecalhos },
-      );
+      let docs = linhas.map((l) => ({ id: l.id, data: analisar(l.data) }));
+      if (nome === "chats" || nome === "doacoes") {
+        const admin = await adminDe(db, uid, cache);
+        const papel = admin ? null : await papelDe(db, uid, cache);
+        docs = docs.flatMap((d) => {
+          const data =
+            nome === "chats"
+              ? chatVisivel(d.id, d.data, uid, admin, papel)
+              : doacaoVisivel(d.id, d.data, uid, admin, papel);
+          return data ? [{ id: d.id, data }] : [];
+        });
+      }
+      return json({ docs }, { headers: cabecalhos });
     }
 
     if (partes[0] === "doc" && partes.length === 3) {
@@ -669,6 +780,7 @@ export async function onRequest(context) {
     return erro("Rota desconhecida.", 404, cabecalhos);
   } catch (e) {
     if (e instanceof HttpErro) return erro(e.message, e.status, cabecalhos);
-    return erro("Falha no banco de dados.", 500, cabecalhos);
+    console.error("IFOMME API", request.method, url.pathname, e && e.stack ? e.stack : e);
+    return erro("Não foi possível concluir a operação.", 500, cabecalhos);
   }
 }
