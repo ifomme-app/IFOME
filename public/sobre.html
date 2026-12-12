@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Sobre o IFOMME</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Sobre o IFOMME: como doar comida, roupa ou tempo para ONGs do bairro</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="O IFOMME conecta quem tem o que doar com instituições perto, com regras de segurança alimentar e acompanhamento de cada etapa da doação.">
 <link rel="canonical" href="https://ifomme.pages.dev/sobre">
@@ -24,7 +25,8 @@
 {"@context":"https://schema.org","@graph":[
   {"@type":"Organization","@id":"https://ifomme.pages.dev/#organizacao","name":"IFOMME","url":"https://ifomme.pages.dev/","logo":"https://ifomme.pages.dev/og.png","sameAs":["https://github.com/ifomme-app/IFOME"]},
   {"@type":"AboutPage","@id":"https://ifomme.pages.dev/sobre#pagina","url":"https://ifomme.pages.dev/sobre","name":"Sobre o IFOMME","inLanguage":"pt-BR","description":"O IFOMME conecta quem tem o que doar com instituições perto, com regras de segurança alimentar e acompanhamento de cada etapa da doação. Finalista do Hack Brasil 2026 na trilha Cultura & economia criativa.","isPartOf":{"@id":"https://ifomme.pages.dev/#app"},"about":{"@id":"https://ifomme.pages.dev/#organizacao"},"primaryImageOfPage":"https://ifomme.pages.dev/og.png"},
-  {"@type":"WebApplication","@id":"https://ifomme.pages.dev/#app","name":"IFOMME","url":"https://ifomme.pages.dev/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"pt-BR","isAccessibleForFree":true,"image":"https://ifomme.pages.dev/og.png","publisher":{"@id":"https://ifomme.pages.dev/#organizacao"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+  {"@type":"WebApplication","@id":"https://ifomme.pages.dev/#app","name":"IFOMME","url":"https://ifomme.pages.dev/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"pt-BR","isAccessibleForFree":true,"image":"https://ifomme.pages.dev/og.png","publisher":{"@id":"https://ifomme.pages.dev/#organizacao"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}},
+  {"@type": "FAQPage", "@id": "https://ifomme.pages.dev/sobre#perguntas", "inLanguage": "pt-BR", "mainEntity": [{"@type": "Question", "name": "Preciso criar conta ou fazer login?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você abre o site e escolhe o perfil: quero doar, represento uma ONG ou sou inspetor. O app lembra das suas escolhas neste navegador."}}, {"@type": "Question", "name": "O IFOMME cobra alguma coisa?", "acceptedAnswer": {"@type": "Answer", "text": "Para quem doa e para as ONGs, não. Empresas que doam com frequência podem pedir uma proposta na tela Planos e apoio. Nesta versão beta, esse botão só registra o interesse e nenhuma cobrança é feita."}}, {"@type": "Question", "name": "Posso doar comida pronta?", "acceptedAnswer": {"@type": "Answer", "text": "Pode, se estiver segura para consumo, como excedentes não vendidos ou sobras que não foram servidas. Não pode doar restos já servidos ou manipulados pelo consumidor, nem produtos vencidos ou impróprios. O app mostra essas regras e registra a sua declaração antes de confirmar."}}, {"@type": "Question", "name": "Se a comida fizer mal a alguém, eu respondo?", "acceptedAnswer": {"@type": "Answer", "text": "Pela Lei 15.224/2025, quem doa e quem intermedeia só respondem se houver dolo, ou seja, intenção de causar o dano. A doação de alimentos também não é relação de consumo."}}, {"@type": "Question", "name": "Como uma ONG é verificada?", "acceptedAnswer": {"@type": "Answer", "text": "Antes de ganhar o selo, a instituição passa por uma inspeção de 8 itens: CNPJ, estatuto, prestação de contas, visita presencial, fotos do local, condições sanitárias, duas referências da comunidade e lista de beneficiados. O selo exige pelo menos 80 de 100 pontos e a visita presencial."}}, {"@type": "Question", "name": "O dinheiro passa pelo IFOMME?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Na doação em dinheiro, o app mostra a chave Pix informada pela ONG e você paga pelo seu próprio banco. O IFOMME não processa pagamentos."}}, {"@type": "Question", "name": "Como sei que a minha doação chegou?", "acceptedAnswer": {"@type": "Answer", "text": "Em Minha jornada você acompanha cinco etapas: doação registrada, ONG confirmou, coleta ou entrega, recebida e impacto relatado. Depois do registro, é a ONG que confirma cada etapa."}}, {"@type": "Question", "name": "As ONGs que aparecem no app são reais?", "acceptedAnswer": {"@type": "Answer", "text": "Ainda não. Nesta versão beta, as instituições, publicações e números do app são exemplos de demonstração. As duas ONGs parceiras do piloto, @sejasoldado e @lacosdafraternidade, são reais e ainda não aparecem com dados no app."}}]}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,7 +117,7 @@ a{color:var(--brand)}
     <li>A instituição publica o que precisa, em que quantidade, com que urgência e em que horário recebe.</li>
     <li>O doador busca por bairro e acha quem está perto, não uma lista nacional genérica.</li>
     <li>Na hora de doar, o app mostra o que pode e o que não pode, e registra a declaração obrigatória do doador.</li>
-    <li>A doação percorre cinco etapas confirmadas pela instituição: doação registrada, ONG confirmou, coleta ou entrega, recebida e impacto relatado.</li>
+    <li>A doação percorre cinco etapas: doação registrada, ONG confirmou, coleta ou entrega, recebida e impacto relatado. Depois do registro, é a instituição que confirma cada uma.</li>
   </ol>
 
   <h2>Segurança jurídica</h2>
@@ -137,8 +139,20 @@ a{color:var(--brand)}
   <table>
     <tr><th>Quem doa</th><td>Pessoa física, mercado, restaurante, padaria, hospital, cooperativa ou indústria.</td></tr>
     <tr><th>Instituições</th><td>ONGs, cozinhas comunitárias e casas de apoio, que passam por inspeção antes de entrar na rede.</td></tr>
-    <tr><th>Quem acompanha</th><td>O doador vê cada etapa da própria doação em Meu impacto.</td></tr>
+    <tr><th>Quem acompanha</th><td>O doador vê cada etapa da própria doação em Minha jornada.</td></tr>
   </table>
+
+  <h2 id="perguntas">Perguntas frequentes</h2>
+  <div class="grade">
+    <div class="card"><h3>Preciso criar conta ou fazer login?</h3><p>Não. Você abre o site e escolhe o perfil: quero doar, represento uma ONG ou sou inspetor. O app lembra das suas escolhas neste navegador.</p></div>
+    <div class="card"><h3>O IFOMME cobra alguma coisa?</h3><p>Para quem doa e para as ONGs, não. Empresas que doam com frequência podem pedir uma proposta na tela Planos e apoio. Nesta versão beta, esse botão só registra o interesse e nenhuma cobrança é feita.</p></div>
+    <div class="card"><h3>Posso doar comida pronta?</h3><p>Pode, se estiver segura para consumo, como excedentes não vendidos ou sobras que não foram servidas. Não pode doar restos já servidos ou manipulados pelo consumidor, nem produtos vencidos ou impróprios. O app mostra essas regras e registra a sua declaração antes de confirmar.</p></div>
+    <div class="card"><h3>Se a comida fizer mal a alguém, eu respondo?</h3><p>Pela Lei 15.224/2025, quem doa e quem intermedeia só respondem se houver dolo, ou seja, intenção de causar o dano. A doação de alimentos também não é relação de consumo.</p></div>
+    <div class="card"><h3>Como uma ONG é verificada?</h3><p>Antes de ganhar o selo, a instituição passa por uma inspeção de 8 itens: CNPJ, estatuto, prestação de contas, visita presencial, fotos do local, condições sanitárias, duas referências da comunidade e lista de beneficiados. O selo exige pelo menos 80 de 100 pontos e a visita presencial.</p></div>
+    <div class="card"><h3>O dinheiro passa pelo IFOMME?</h3><p>Não. Na doação em dinheiro, o app mostra a chave Pix informada pela ONG e você paga pelo seu próprio banco. O IFOMME não processa pagamentos.</p></div>
+    <div class="card"><h3>Como sei que a minha doação chegou?</h3><p>Em Minha jornada você acompanha cinco etapas: doação registrada, ONG confirmou, coleta ou entrega, recebida e impacto relatado. Depois do registro, é a ONG que confirma cada etapa.</p></div>
+    <div class="card"><h3>As ONGs que aparecem no app são reais?</h3><p>Ainda não. Nesta versão beta, as instituições, publicações e números do app são exemplos de demonstração. As duas ONGs parceiras do piloto, @sejasoldado e @lacosdafraternidade, são reais e ainda não aparecem com dados no app.</p></div>
+  </div>
 
   <h2>Futuras implementações</h2>
   <p>Este site é o MVP: o mínimo que já funciona, entregue aos poucos. Os próximos passos ainda não existem no aplicativo:</p>
@@ -158,7 +172,7 @@ a{color:var(--brand)}
   <p>A camada de dados fica atrás de um adaptador com a interface de um banco de documentos. Foi isso que permitiu trocar o banco inteiro sem reescrever a aplicação.</p>
 
   <footer>
-    <p>Todos os dados mostrados no aplicativo são de exemplo. Nenhuma instituição real, CNPJ real, pessoa real ou chave Pix real.</p>
+    <p>As instituições, publicações e números que aparecem no aplicativo nesta versão beta são exemplos de demonstração, sem CNPJ, pessoa ou chave Pix reais. As duas ONGs parceiras citadas no topo são reais e ainda não aparecem com dados no app.</p>
     <p>Código aberto sob licença MIT.</p>
   </footer>
 </main>

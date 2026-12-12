@@ -36,7 +36,7 @@ Do outro lado, a instituição não tem como avisar que hoje precisa de fralda e
 - **Busca por bairro.** O doador acha quem está perto, não uma lista nacional genérica.
 - **Regras na hora da doação**, com a declaração obrigatória do doador registrada junto.
 - **Segurança jurídica explicada.** Pela Lei 15.224/2025, doador e instituição só respondem por danos se houver dolo, e a doação não configura relação de consumo.
-- **Quatro etapas confirmadas**, do aceite ao relato de impacto.
+- **Cinco etapas acompanhadas**, da doação registrada ao impacto relatado, com a ONG confirmando cada uma.
 - **Além do alimento:** roupas, material escolar, higiene, móveis, voluntariado e Pix.
 
 **O IFOMME não processa pagamentos.** Mostra a chave Pix informada pela instituição e o doador paga pelo próprio banco.
@@ -99,7 +99,7 @@ Site no ar: https://ifomme.pages.dev
 
 ## Dados
 
-Todos os dados mostrados são de exemplo. Nenhuma instituição real, pessoa real, CNPJ real ou chave Pix real.
+As instituições, publicações e números que aparecem no app nesta versão beta são de exemplo, sem instituição, pessoa, CNPJ ou chave Pix reais. As duas ONGs parceiras do piloto (@sejasoldado e @lacosdafraternidade) são reais e ainda não aparecem com dados no app.
 
 ## Documentação
 

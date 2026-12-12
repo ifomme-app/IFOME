@@ -25,7 +25,8 @@ Já cadastramos duas ONGs parceiras, validadas e em operação: @sejasoldado (ht
   - Inspetor: `#inspecao`, `#ongs`, `#mural`
   - Todos: `#conta` (perfil) e `#apoiar` (planos e apoio)
 - O conteúdo é montado por JavaScript. Espere a tela "Carregando dados do IFOMME…" terminar, uns 3 segundos.
-- Os dados da demonstração (ONGs, doações, pessoas) são fictícios, para proteger quem existe de verdade.
+- Os dados da demonstração (ONGs, doações, pessoas) são fictícios, para proteger quem existe de verdade. As duas ONGs parceiras citadas no topo são reais e ainda não aparecem com dados no app.
+- Perguntas frequentes (login, custo, comida pronta, responsabilidade, verificação, Pix): https://ifomme.pages.dev/sobre#perguntas
 
 ## O que dá para testar
 
