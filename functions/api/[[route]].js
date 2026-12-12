@@ -67,10 +67,21 @@ class HttpErro extends Error {
   }
 }
 
+/** Os mesmos cabeçalhos das páginas, com CSP fechada porque a resposta é JSON. */
+const SEGURANCA = {
+  "content-security-policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "cross-origin-opener-policy": "same-origin",
+};
+
 function json(corpo, init = {}) {
   return new Response(JSON.stringify(corpo), {
     ...init,
     headers: {
+      ...SEGURANCA,
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
