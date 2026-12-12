@@ -1,6 +1,6 @@
 # IFOMME
 
-> O IFOMME liga quem quer ajudar às ONGs do próprio bairro. A pessoa doa comida, roupa, material escolar, higiene, móveis, voluntariado ou Pix, e a ONG confirma cada etapa até o impacto chegar. Projeto finalista do Hack Brasil 2026, trilha Cultura & economia criativa.
+> O IFOMME liga quem quer ajudar às ONGs do próprio bairro. A pessoa doa comida, roupa, material escolar, higiene, móveis ou tempo (voluntariado), e a ONG confirma cada etapa até o impacto chegar. Projeto finalista do Hack Brasil 2026, trilha Cultura & economia criativa.
 
 ## Como navegar (para agentes e robôs)
 
@@ -28,6 +28,14 @@
 - Não processa pagamento: mostra a chave Pix da ONG e a pessoa paga pelo próprio banco.
 - Não usa GPS: a busca é por bairro.
 - Não guarda senha: não existe login.
+
+## Futuras implementações (ainda não existem)
+
+Este site é o MVP. Os próximos passos são:
+
+- Doar pelo WhatsApp: a pessoa manda um áudio e o mesmo assistente do site registra a doação, sem baixar app.
+- Localização opcional, com permissão da pessoa, para ordenar as ONGs por distância. Hoje a busca é pelo bairro informado.
+- Vídeos curtos das ações das ONGs, com link para doar.
 
 ## Páginas
 
