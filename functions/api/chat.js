@@ -146,9 +146,9 @@ const CONHECIMENTO = [
   "pedidos de proposta comercial só são visíveis para quem os enviou.",
   "",
   "PRIVACIDADE",
-  "O app não pede nome, e-mail nem senha para usar. Nesta versão beta, as",
-  "instituições, publicações e números que aparecem dentro do app são dados de",
-  "demonstração. As duas ONGs parceiras citadas acima são reais.",
+  "O app não pede nome, e-mail nem senha para usar. As duas ONGs parceiras",
+  "citadas acima são reais. As outras instituições, doações, pessoas, chaves",
+  "Pix e números que aparecem nas telas de demonstração são fictícios.",
 ].join("\n");
 
 const REGRAS = [

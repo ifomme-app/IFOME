@@ -9,3 +9,9 @@
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+
+/favicon.svg
+  Content-Type: image/svg+xml
+
+/apple-touch-icon.png
+  Content-Type: image/png

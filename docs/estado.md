@@ -56,7 +56,7 @@ A perda real é a latência da atualização, de instantânea para até 3 segund
 | Link de demo funcionando, em HTTPS | Depende de publicar no Pages, ver [cloudflare.md](cloudflare.md) |
 | Página pública do projeto, com título | `/sobre` |
 | Vídeo de até 3 minutos | **Pendente.** É do time |
-| Demo sem dados pessoais reais | Ok. Tudo é dado de exemplo, inclusive o CNPJ |
+| Demo sem dados pessoais reais | Ok. As duas ONGs parceiras são reais e ainda não aparecem com dados nas telas. Os demais cadastros, pessoas, CNPJs e chaves Pix da demonstração são fictícios |
 | Sem tema proibido | Ok. Não há token, aposta nem captação de dinheiro, e o app não processa pagamento |
 | Uma trilha só | Submetido em Logística & automação (30/11). Na final de 12/12, concorre em **Cultura & economia criativa** |
 | Zero commits entre 30/11 e 12/12 | Não. A final de 12/12 teve commits neste repositório |

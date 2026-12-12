@@ -35,7 +35,7 @@ COMO FOI CONSTRUÍDO
 Interface em HTML, CSS e JavaScript, sem framework e sem etapa de build. Hospedagem no Cloudflare Pages, API em Pages Functions e banco no Cloudflare D1. Quem decide o acesso é o servidor: a API lê um cookie que o JavaScript da página não alcança, resolve quem está pedindo e filtra os dados privados, em vez de confiar no cliente. Uma doação feita numa janela aparece na outra em até 3 segundos, sem recarregar. A camada de dados fica atrás de um adaptador com a interface de um banco de documentos, e foi isso que permitiu trocar o banco inteiro sem reescrever a aplicação.
 
 DADOS
-Tudo o que aparece na demo é fictício. Nenhuma instituição real, CNPJ real, pessoa real ou chave Pix real.
+As duas ONGs parceiras do piloto, @sejasoldado e @lacosdafraternidade, são reais, mas ainda não aparecem com dados nas telas. O restante do que aparece na demo (outras instituições, doações, pessoas, CNPJs e chaves Pix) é fictício.
 
 ROADMAP
 Roteirização de coletas por voluntário, relatório de impacto para o doador empresarial e integração com emissão de nota fiscal da doação.
