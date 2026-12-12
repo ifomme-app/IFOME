@@ -67,10 +67,21 @@ class HttpErro extends Error {
   }
 }
 
+/** Os mesmos cabeçalhos das páginas, com CSP fechada porque a resposta é JSON. */
+const SEGURANCA = {
+  "content-security-policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "cross-origin-opener-policy": "same-origin",
+};
+
 function json(corpo, init = {}) {
   return new Response(JSON.stringify(corpo), {
     ...init,
     headers: {
+      ...SEGURANCA,
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
@@ -665,7 +676,7 @@ async function versoes(db, uid, pid) {
   return saida;
 }
 
-export async function onRequest(context) {
+async function atender(context) {
   const { request, env } = context;
   const db = env.DB;
   if (!db) return erro("Banco de dados não está ligado a este site.", 503);
@@ -680,17 +691,19 @@ export async function onRequest(context) {
   try {
     if (rajada(uid, 120, 10000)) return erro("Muitos pedidos. Espere um instante.", 429, cabecalhos);
 
-    if (partes[0] === "me" && partes.length === 1 && request.method === "GET") {
+    const leitura = request.method === "GET" || request.method === "HEAD";
+
+    if (partes[0] === "me" && partes.length === 1 && leitura) {
       if (!novo) await migrarVisita(db, uid, pid);
       // O app recebe só o id público. O cookie continua sendo a única chave da sessão.
       return json({ uid: pid, admin: await adminDe(db, uid, cache) }, { headers: cabecalhos });
     }
 
-    if (partes[0] === "rev" && partes.length === 1 && request.method === "GET") {
+    if (partes[0] === "rev" && partes.length === 1 && leitura) {
       return json(await versoes(db, uid, pid), { headers: cabecalhos });
     }
 
-    if (partes[0] === "col" && partes.length === 2 && request.method === "GET") {
+    if (partes[0] === "col" && partes.length === 2 && leitura) {
       const nome = partes[1];
       if (nome !== "me" && !COLECOES.has(nome)) return erro("Coleção desconhecida.", 404, cabecalhos);
       const linhas = await lerColecao(db, nome, uid, pid, POR_DONO.has(nome) ? await adminDe(db, uid, cache) : false);
@@ -731,4 +744,10 @@ export async function onRequest(context) {
     if (e instanceof HttpErro) return erro(e.message, e.status, cabecalhos);
     return erro("Falha no banco de dados.", 500, cabecalhos);
   }
+}
+
+export async function onRequest(context) {
+  const resposta = await atender(context);
+  if (context.request.method !== "HEAD") return resposta;
+  return new Response(null, { status: resposta.status, headers: resposta.headers });
 }

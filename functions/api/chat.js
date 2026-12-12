@@ -189,12 +189,23 @@ const SEGREDOS = [
   /-----BEGIN [A-Z ]*KEY-----/,
 ];
 
+const SEGURANCA = {
+  "content-security-policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "cross-origin-opener-policy": "same-origin",
+};
+
 function json(corpo, status = 200) {
   return new Response(JSON.stringify(corpo), {
     status,
     headers: {
+      ...SEGURANCA,
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
       "x-robots-tag": "noindex",
     },
   });
