@@ -17,6 +17,7 @@ O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que
 
 - Não precisa de login nem de cadastro. Ao abrir https://ifomme.pages.dev/ o app cria uma sessão anônima sozinho.
 - Na primeira tela, escolha o perfil: "Quero doar", "Represento uma ONG" ou "Sou inspetor". Dá para trocar de perfil depois, na conta.
+- Para ver a área da ONG ou do inspetor sem aprovação da equipe, use "Ver a área da ONG" ou "Ver a área do inspetor". É só leitura, sobre os dados fictícios já cadastrados: não altera, não apaga, não aprova e não concede selo. Doações e conversas de outras pessoas não aparecem nessa vista.
 - As telas são trocadas pelo endereço depois do `#`:
   - Quem doa: `#mural`, `#doar`, `#ongs`, `#chat`, `#impacto`
   - ONG: `#mural`, `#minhaong`, `#chat`, `#ongs`
@@ -31,7 +32,7 @@ O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que
 - Ver a nota de compatibilidade de cada ONG (0 a 99), com o motivo escrito ao lado.
 - Acompanhar as cinco etapas: doação registrada, ONG confirmou, coleta ou entrega, recebida, impacto relatado.
 - Conversar com a ONG no chat do app.
-- Abrir duas janelas: uma doação feita numa aparece na outra em até 3 segundos.
+- Abrir duas janelas no mesmo navegador: uma doação feita numa aparece na outra em até 3 segundos. Outra pessoa não vê o texto da doação nem do chat.
 - Ver a inspeção de 8 itens que dá o selo de ONG verificada.
 
 ## O que o IFOMME não faz
@@ -57,4 +58,4 @@ Este site é o MVP. Os próximos passos são:
 
 ## Técnica, em uma linha
 
-Cloudflare Pages com HTML, CSS e JavaScript sem framework, API em Pages Functions e banco Cloudflare D1. O servidor decide o que cada sessão pode alterar. Preferências e pedidos comerciais só voltam para quem os criou; instituições, mural e doações da demonstração continuam visíveis. O navegador nunca recebe chave de banco.
+Cloudflare Pages com HTML, CSS e JavaScript sem framework, API em Pages Functions e banco Cloudflare D1. O servidor decide o que cada sessão pode ver e alterar. Preferências, pedidos comerciais, doações e conversas só voltam para quem participa; instituições e o mural continuam visíveis. O navegador nunca recebe chave de banco.

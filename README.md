@@ -35,7 +35,7 @@ Do outro lado, a instituição não tem como avisar que hoje precisa de fralda e
 - **Necessidades declaradas.** Cada instituição publica o que precisa, quanto, com que urgência e em que horário recebe.
 - **Busca por bairro.** O doador acha quem está perto, não uma lista nacional genérica.
 - **Regras na hora da doação**, com a declaração obrigatória do doador registrada junto.
-- **Segurança jurídica explicada.** Pela Lei 15.224/2025, doador e instituição só respondem por danos se houver dolo, e a doação não configura relação de consumo.
+- **Segurança jurídica explicada.** Pela Lei 15.224/2025, a doação de alimentos só gera responsabilidade civil se houver dolo, e não configura relação de consumo. Essa proteção não vale para as outras categorias.
 - **Quatro etapas confirmadas**, do aceite ao relato de impacto.
 - **Além do alimento:** roupas, material escolar, higiene, móveis, voluntariado e Pix.
 

@@ -23,7 +23,7 @@ O PROBLEMA
 Comida boa vai para o lixo enquanto milhões de pessoas vivem em insegurança alimentar. A trava não é falta de vontade de doar, são três fricções: não saber para quem doar, o medo de responder por um problema sanitário, e a parte chata de combinar coleta, entrega e horário, que é onde a doação morre. Do outro lado, a instituição não tem como avisar que hoje precisa de fralda e não de arroz.
 
 COMO FUNCIONA
-Cada instituição publica o que precisa, em que quantidade, com que urgência e em que horário recebe. O doador busca por bairro e acha quem está perto, não uma lista nacional genérica. Na hora de doar, o app mostra o que pode e o que não pode ser doado, registra a declaração obrigatória do doador e explica a segurança jurídica: pela Lei 15.224/2025, doador e instituição só respondem por danos se houver dolo, e a doação não configura relação de consumo. A partir daí a doação tem quatro etapas confirmadas pela instituição, do aceite ao relato de impacto, e os dois lados conversam dentro do app.
+Cada instituição publica o que precisa, em que quantidade, com que urgência e em que horário recebe. O doador busca por bairro e acha quem está perto, não uma lista nacional genérica. Na hora de doar, o app mostra o que pode e o que não pode ser doado, registra a declaração obrigatória do doador e explica a segurança jurídica: pela Lei 15.224/2025, a doação de alimentos só gera responsabilidade civil se houver dolo, e não configura relação de consumo. Essa proteção não vale para as outras categorias. A partir daí a doação tem quatro etapas confirmadas pela instituição, do aceite ao relato de impacto, e os dois lados conversam dentro do app.
 
 ALÉM DO ALIMENTO
 Roupas, material escolar, higiene, móveis, horas de voluntariado e doação direta para a chave Pix da instituição. O IFOMME não processa pagamentos: mostra a chave informada pela instituição e o doador paga pelo próprio banco.
@@ -43,10 +43,10 @@ Roteirização de coletas por voluntário, relatório de impacto para o doador e
 
 ## Trilha
 
-> Atualização de 12/12/2026: o IFOMME foi para a final na trilha **Cultura & economia criativa**. O texto abaixo é o registro da submissão de 30/11.
+> Atualização de 12/12/2026: na submissão de 30/11 o formulário dizia Logística & automação. Na final, a trilha oficial é **Cultura & economia criativa**.
 
 ```
-Logística & automação
+Cultura & economia criativa
 ```
 
 O núcleo do produto é casar oferta com necessidade, organizar coleta e entrega e automatizar o acompanhamento. A trilha de meio ambiente foi descartada porque o IFOMME vai além do desperdício de alimentos, e porque aquela trilha concentra muito projeto de carbono e reciclagem, com só 5 vagas de finalista.
