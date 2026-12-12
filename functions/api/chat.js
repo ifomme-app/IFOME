@@ -248,12 +248,17 @@ export async function onRequest(context) {
   if (request.method !== "POST") return json({ erro: "metodo" }, 405);
   if (!mesmaOrigem(request)) return json({ erro: "origem" }, 403);
 
+  const anunciado = Number(request.headers.get("content-length") || 0);
+  if (Number.isFinite(anunciado) && anunciado > 32768) return json({ erro: "corpo" }, 413);
+
   const chave = env.GEMINI_API_KEY;
   if (!chave) return json({ erro: "indisponivel" }, 503);
 
   let corpo;
   try {
-    corpo = await request.json();
+    const bruto = await request.text();
+    if (bruto.length > 32768) return json({ erro: "corpo" }, 413);
+    corpo = JSON.parse(bruto || "{}");
   } catch {
     return json({ erro: "corpo" }, 400);
   }

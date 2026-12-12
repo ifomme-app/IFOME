@@ -96,3 +96,13 @@ create table if not exists chat_uso (
   n      integer not null default 0,
   primary key (chave, dia)
 );
+
+-- Rajada de escrita da API, por sessão e por rede. A função também cria esta
+-- tabela se ela ainda não existir, para o site no ar não depender de uma
+-- migração manual. Não guarda o endereço de rede, só um código.
+create table if not exists api_rl (
+  chave  text not null,
+  janela integer not null,
+  n      integer not null default 0,
+  primary key (chave, janela)
+);

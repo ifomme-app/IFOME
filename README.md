@@ -63,6 +63,23 @@ A camada de dados fica atrás de um adaptador com a interface de um banco de doc
 
 **Quem decide o acesso é o servidor.** A função lê um cookie que o navegador não consegue ler, resolve quem está pedindo e filtra os dados privados. O cliente nunca informa de quem é a linha que está lendo.
 
+## Segurança da API
+
+A sessão é anônima: o cookie `ifomme_uid` (HttpOnly, SameSite=Lax) identifica a visita, sem senha. Isso não autoriza a alterar o que é dos outros.
+
+| Ação | Quem pode |
+|---|---|
+| Ler instituições, mural, perfis, aprovações, campanhas, doações, conversas e etapas | Qualquer visita. A segunda janela da demonstração depende disso |
+| Ler e gravar `me` (preferências) e `leads` (empresa, CNPJ e contato) | Só a própria sessão. A equipe (`admins`) também lê os pedidos |
+| Gravar o próprio perfil, conversa, doação ou confirmação de etapa | Só no documento cujo id é o da sessão |
+| Cadastrar instituição | Qualquer sessão, e o servidor grava `pendente`. Não dá para nascer verificada |
+| Recomendar (`indic`) | Qualquer sessão, e só pode somar 1 |
+| Editar necessidades, texto, horário, Pix e categorias; publicar no mural | A sessão aprovada para aquela instituição |
+| Checklist, observação e selo | Inspetor aprovado. O selo exige 80 pontos e a visita |
+| Aprovar acesso, campanha, apagar instituição ou publicação de exemplo | Equipe, tabela `admins` |
+
+Pedido de escrita: JSON de no máximo 128 KB, identificador com formato fixo, e no máximo 40 escritas por minuto por sessão. Outra origem é recusada. A resposta de erro não devolve detalhe do banco. A chave da IA fica só em `GEMINI_API_KEY`, fora do repositório.
+
 ## Como executar
 
 ```bash
