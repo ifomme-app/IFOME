@@ -61,7 +61,13 @@ npm run db:seed
 npm run dev
 ```
 
-Abre em http://localhost:3000. Os comandos de banco usam o D1 local; para aplicar no banco de produção, acrescente `--remote`.
+Abre em http://localhost:3000. `db:schema` e `db:seed` gravam no D1 local. Para o banco de produção, use `npm run db:schema:remote` e `npm run db:seed:remote`.
+
+O assistente com IA é opcional. Para ligá-lo no ambiente local, copie `.dev.vars.example` para `.dev.vars` e preencha a chave. Em produção, a chave fica num segredo do Cloudflare (`npx wrangler pages secret put GEMINI_API_KEY`). Sem chave, o assistente responde com as respostas prontas do próprio site.
+
+Para publicar, faça o commit e o push antes e rode `npm run deploy -- public --project-name ifomme --branch main`. Assim o site no ar é sempre o código desta branch.
+
+Site no ar: https://ifomme.pages.dev
 
 ## Dados
 

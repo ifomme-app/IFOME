@@ -7,8 +7,10 @@
   "scripts": {
     "dev": "wrangler pages dev --port 3000",
     "deploy": "wrangler pages deploy",
-    "db:schema": "wrangler d1 execute ifomme --remote --file=./db/schema.sql",
-    "db:seed": "wrangler d1 execute ifomme --remote --file=./db/seed.sql"
+    "db:schema": "wrangler d1 execute ifomme --local --file=./db/schema.sql",
+    "db:seed": "wrangler d1 execute ifomme --local --file=./db/seed.sql",
+    "db:schema:remote": "wrangler d1 execute ifomme --remote --file=./db/schema.sql",
+    "db:seed:remote": "wrangler d1 execute ifomme --remote --file=./db/seed.sql"
   },
   "devDependencies": {
     "wrangler": "4.42.0"

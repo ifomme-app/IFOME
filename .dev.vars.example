@@ -1,0 +1,5 @@
+# Copie para .dev.vars (que fica fora do git) e preencha.
+# Todas são opcionais: sem chave, o assistente usa as respostas prontas do site.
+GEMINI_API_KEY=
+GEMINI_MODEL=
+GEMINI_MODEL_RESERVA=
