@@ -676,7 +676,7 @@ async function versoes(db, uid, pid) {
   return saida;
 }
 
-export async function onRequest(context) {
+async function atender(context) {
   const { request, env } = context;
   const db = env.DB;
   if (!db) return erro("Banco de dados não está ligado a este site.", 503);
@@ -691,17 +691,19 @@ export async function onRequest(context) {
   try {
     if (rajada(uid, 120, 10000)) return erro("Muitos pedidos. Espere um instante.", 429, cabecalhos);
 
-    if (partes[0] === "me" && partes.length === 1 && request.method === "GET") {
+    const leitura = request.method === "GET" || request.method === "HEAD";
+
+    if (partes[0] === "me" && partes.length === 1 && leitura) {
       if (!novo) await migrarVisita(db, uid, pid);
       // O app recebe só o id público. O cookie continua sendo a única chave da sessão.
       return json({ uid: pid, admin: await adminDe(db, uid, cache) }, { headers: cabecalhos });
     }
 
-    if (partes[0] === "rev" && partes.length === 1 && request.method === "GET") {
+    if (partes[0] === "rev" && partes.length === 1 && leitura) {
       return json(await versoes(db, uid, pid), { headers: cabecalhos });
     }
 
-    if (partes[0] === "col" && partes.length === 2 && request.method === "GET") {
+    if (partes[0] === "col" && partes.length === 2 && leitura) {
       const nome = partes[1];
       if (nome !== "me" && !COLECOES.has(nome)) return erro("Coleção desconhecida.", 404, cabecalhos);
       const linhas = await lerColecao(db, nome, uid, pid, POR_DONO.has(nome) ? await adminDe(db, uid, cache) : false);
@@ -742,4 +744,10 @@ export async function onRequest(context) {
     if (e instanceof HttpErro) return erro(e.message, e.status, cabecalhos);
     return erro("Falha no banco de dados.", 500, cabecalhos);
   }
+}
+
+export async function onRequest(context) {
+  const resposta = await atender(context);
+  if (context.request.method !== "HEAD") return resposta;
+  return new Response(null, { status: resposta.status, headers: resposta.headers });
 }
