@@ -12,4 +12,22 @@
     <loc>https://ifomme.pages.dev/quem-fez</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
+  <url>
+    <loc>https://ifomme.pages.dev/llms.txt</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://ifomme.pages.dev/video/ifomme-tutorial.mp4</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ifomme.pages.dev/video/ifomme-tutorial.vtt</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
