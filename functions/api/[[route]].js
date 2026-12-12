@@ -103,6 +103,64 @@ function identificar(request) {
   return { uid: crypto.randomUUID(), novo: true };
 }
 
+/**
+ * O cookie da visita é a chave da sessão e nunca sai do servidor. O app e os
+ * documentos usam um id público, um resumo do cookie que não serve para entrar
+ * como outra pessoa.
+ */
+const UUID_GLOBAL = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
+const PUBLICOS = new Map();
+
+async function idPublico(uid) {
+  if (PUBLICOS.has(uid)) return PUBLICOS.get(uid);
+  const resumo = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`ifomme:${uid}`));
+  const pid = "p" + [...new Uint8Array(resumo)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (PUBLICOS.size > 5000) PUBLICOS.clear();
+  PUBLICOS.set(uid, pid);
+  return pid;
+}
+
+/** Troca, num texto, todo identificador de sessão antigo pelo id público. */
+async function ocultarTexto(texto) {
+  const achados = texto.match(UUID_GLOBAL);
+  if (!achados) return texto;
+  let saida = texto;
+  for (const u of new Set(achados)) saida = saida.split(u).join(await idPublico(u));
+  return saida;
+}
+
+/** Aplica ocultarTexto em chaves e valores de um documento antes de devolver. */
+async function ocultar(valor) {
+  if (typeof valor === "string") return ocultarTexto(valor);
+  if (Array.isArray(valor)) return Promise.all(valor.map(ocultar));
+  if (ehObjetoSimples(valor)) {
+    const saida = {};
+    for (const [chave, v] of Object.entries(valor)) saida[await ocultarTexto(chave)] = await ocultar(v);
+    return saida;
+  }
+  return valor;
+}
+
+/**
+ * Documentos gravados antes do id público usavam o cookie como id ou como
+ * autor (_uid). Na primeira visita depois da troca, passam para o id público.
+ */
+async function migrarVisita(db, uid, pid) {
+  const comId = [...POR_USUARIO, "aprov"];
+  for (const nome of comId) {
+    await db
+      .prepare(`update ${nome} set id = ? where id = ? and not exists (select 1 from ${nome} where id = ?)`)
+      .bind(pid, uid, pid)
+      .run();
+  }
+  for (const nome of ["ongs", "posts", "campanhas"]) {
+    await db
+      .prepare(`update ${nome} set data = json_set(data, '$._uid', ?) where json_extract(data, '$._uid') = ?`)
+      .bind(pid, uid)
+      .run();
+  }
+}
+
 function ehObjetoSimples(v) {
   return !!v && typeof v === "object" && !Array.isArray(v);
 }
@@ -448,13 +506,13 @@ function indicValido(atual, corpo) {
   return typeof n === "number" && Number.isInteger(n) && n === atualN + 1 && n >= 0 && n <= 100000;
 }
 
-async function lerColecao(db, nome, uid, admin) {
+async function lerColecao(db, nome, uid, pid, admin) {
   if (nome === "me") {
     const { results } = await db.prepare("select id, data from user_data where uid = ?").bind(uid).all();
     return results || [];
   }
   if (POR_DONO.has(nome) && !admin) {
-    const { results } = await db.prepare(`select id, data from ${nome} where id = ?`).bind(uid).all();
+    const { results } = await db.prepare(`select id, data from ${nome} where id = ?`).bind(pid).all();
     return results || [];
   }
   const { results } = await db.prepare(`select id, data from ${nome}`).all();
@@ -499,11 +557,11 @@ async function apagar(db, nome, id, uid) {
   await db.prepare(`delete from ${nome} where id = ?`).bind(id).run();
 }
 
-async function decidir(db, uid, nome, id, metodo, corpo, cache) {
+async function decidir(db, uid, pid, nome, id, metodo, corpo, cache) {
   const admin = await adminDe(db, uid, cache);
 
   if (nome === "me" || POR_USUARIO.has(nome)) {
-    if (id !== uid && !admin) throw new HttpErro("Este documento não é seu.", 403);
+    if (id !== pid && !admin) throw new HttpErro("Este documento não é seu.", 403);
     if (metodo === "DELETE") return APAGAR;
     let dados = corpo;
     if (metodo === "PATCH") {
@@ -526,7 +584,7 @@ async function decidir(db, uid, nome, id, metodo, corpo, cache) {
     if (metodo === "DELETE") return APAGAR;
     if (metodo !== "PUT") throw new HttpErro("Método não suportado nesta coleção.", 405);
     if (await lerDocumento(db, nome, id, uid)) throw new HttpErro("Esta campanha já existe.", 409);
-    return campanhaValida(uid, corpo);
+    return campanhaValida(pid, corpo);
   }
 
   if (nome === "posts") {
@@ -534,7 +592,7 @@ async function decidir(db, uid, nome, id, metodo, corpo, cache) {
       if (admin) return APAGAR;
       const atual = await lerDocumento(db, nome, id, uid);
       if (!atual) throw new HttpErro("Publicação não encontrada.", 404);
-      const papel = await papelDe(db, uid, cache);
+      const papel = await papelDe(db, pid, cache);
       const data = analisar(atual.data);
       if (papel.tipo === "ong" && papel.ong === data.ong) return APAGAR;
       throw new HttpErro("Sem permissão para apagar esta publicação.", 403);
@@ -547,11 +605,11 @@ async function decidir(db, uid, nome, id, metodo, corpo, cache) {
     if (await lerDocumento(db, nome, id, uid)) {
       throw new HttpErro("Sem permissão para substituir esta publicação.", 403);
     }
-    const papel = await papelDe(db, uid, cache);
+    const papel = await papelDe(db, pid, cache);
     if (!(admin || (papel.tipo === "ong" && corpo.ong === papel.ong))) {
       throw new HttpErro("Sem permissão para publicar.", 403);
     }
-    return postValido(uid, corpo);
+    return postValido(pid, corpo);
   }
 
   if (nome === "ongs") {
@@ -562,13 +620,13 @@ async function decidir(db, uid, nome, id, metodo, corpo, cache) {
     const linha = await lerDocumento(db, nome, id, uid);
     if (metodo === "PUT") {
       if (linha) throw new HttpErro("Sem permissão para substituir esta instituição.", 403);
-      return ongNova(uid, corpo);
+      return ongNova(pid, corpo);
     }
     if (!linha) throw new HttpErro("Instituição não encontrada.", 404);
     const atual = analisar(linha.data);
     if (admin) return mesclar(atual, corpo);
     if (indicValido(atual, corpo)) return mesclar(atual, { indic: corpo.indic });
-    const papel = await papelDe(db, uid, cache);
+    const papel = await papelDe(db, pid, cache);
     if (papel.tipo === "ong" && papel.ong === id) {
       const parcial = soChaves(corpo, CAMPOS_ONG);
       validarOng(parcial);
@@ -588,13 +646,13 @@ async function decidir(db, uid, nome, id, metodo, corpo, cache) {
 }
 
 /** Carimbo de versão por coleção. O cliente só busca de novo o que mudou. */
-async function versoes(db, uid) {
+async function versoes(db, uid, pid) {
   const saida = {};
   for (const nome of COLECOES) {
     const linha = POR_DONO.has(nome)
       ? await db
           .prepare(`select coalesce(max(updated_at), 0) as v, count(*) as n from ${nome} where id = ?`)
-          .bind(uid)
+          .bind(pid)
           .first()
       : await db.prepare(`select coalesce(max(updated_at), 0) as v, count(*) as n from ${nome}`).first();
     saida[nome] = `${linha.v}:${linha.n}`;
@@ -616,27 +674,29 @@ export async function onRequest(context) {
   const partes = url.pathname.replace(/^\/api\/?/, "").split("/").filter(Boolean);
   const { uid, novo } = identificar(request);
   const cabecalhos = novo ? { "set-cookie": cookieDeVisita(uid) } : {};
+  const pid = await idPublico(uid);
   const cache = {};
 
   try {
     if (rajada(uid, 120, 10000)) return erro("Muitos pedidos. Espere um instante.", 429, cabecalhos);
 
     if (partes[0] === "me" && partes.length === 1 && request.method === "GET") {
-      return json({ uid, admin: await adminDe(db, uid, cache) }, { headers: cabecalhos });
+      if (!novo) await migrarVisita(db, uid, pid);
+      // O app recebe só o id público. O cookie continua sendo a única chave da sessão.
+      return json({ uid: pid, admin: await adminDe(db, uid, cache) }, { headers: cabecalhos });
     }
 
     if (partes[0] === "rev" && partes.length === 1 && request.method === "GET") {
-      return json(await versoes(db, uid), { headers: cabecalhos });
+      return json(await versoes(db, uid, pid), { headers: cabecalhos });
     }
 
     if (partes[0] === "col" && partes.length === 2 && request.method === "GET") {
       const nome = partes[1];
       if (nome !== "me" && !COLECOES.has(nome)) return erro("Coleção desconhecida.", 404, cabecalhos);
-      const linhas = await lerColecao(db, nome, uid, POR_DONO.has(nome) ? await adminDe(db, uid, cache) : false);
-      return json(
-        { docs: linhas.map((l) => ({ id: l.id, data: analisar(l.data) })) },
-        { headers: cabecalhos },
-      );
+      const linhas = await lerColecao(db, nome, uid, pid, POR_DONO.has(nome) ? await adminDe(db, uid, cache) : false);
+      const docs = [];
+      for (const l of linhas) docs.push({ id: await ocultarTexto(l.id), data: await ocultar(analisar(l.data)) });
+      return json({ docs }, { headers: cabecalhos });
     }
 
     if (partes[0] === "doc" && partes.length === 3) {
@@ -660,7 +720,7 @@ export async function onRequest(context) {
       }
 
       const corpo = request.method === "DELETE" ? null : await lerCorpo(request);
-      const acao = await decidir(db, uid, nome, id, request.method, corpo, cache);
+      const acao = await decidir(db, uid, pid, nome, id, request.method, corpo, cache);
       if (acao === APAGAR) await apagar(db, nome, id, uid);
       else await gravar(db, nome, id, uid, acao);
       return json({ ok: true }, { headers: cabecalhos });
