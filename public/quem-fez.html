@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Quem fez o IFOMME: Diego Muniz e Alexandre Wang</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Quem fez o IFOMME: Diego Muniz e Alexandre Wang, cofundadores. A ideia nasceu em 2018 e virou aplicativo no Hack Brasil 2026.">
+<link rel="canonical" href="https://ifomme.pages.dev/quem-fez">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IFOMME">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Quem fez o IFOMME">
+<meta property="og:description" content="Quem fez o IFOMME: Diego Muniz e Alexandre Wang, cofundadores. A ideia nasceu em 2018 e virou aplicativo no Hack Brasil 2026.">
+<meta property="og:url" content="https://ifomme.pages.dev/quem-fez">
+<meta property="og:image" content="https://ifomme.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ifomme.pages.dev/og.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ifomme.pages.dev/#organizacao", "name": "IFOMME", "url": "https://ifomme.pages.dev/", "logo": "https://ifomme.pages.dev/og.png", "founder": [{"@id": "https://ifomme.pages.dev/quem-fez#diego-muniz"}, {"@id": "https://ifomme.pages.dev/quem-fez#alexandre-wang"}], "sameAs": ["https://github.com/ifomme-app/IFOME"]}, {"@type": "AboutPage", "@id": "https://ifomme.pages.dev/quem-fez#pagina", "url": "https://ifomme.pages.dev/quem-fez", "name": "Quem fez o IFOMME", "inLanguage": "pt-BR", "about": {"@id": "https://ifomme.pages.dev/#organizacao"}}, {"@type": "Person", "@id": "https://ifomme.pages.dev/quem-fez#diego-muniz", "name": "Diego Muniz", "jobTitle": "Cofundador do IFOMME", "image": "https://ifomme.pages.dev/time/diego-muniz.jpg", "worksFor": {"@id": "https://ifomme.pages.dev/#organizacao"}}, {"@type": "Person", "@id": "https://ifomme.pages.dev/quem-fez#alexandre-wang", "name": "Alexandre Wang", "jobTitle": "Cofundador do IFOMME", "image": "https://ifomme.pages.dev/time/alexandre-wang.jpg", "alumniOf": "Universidade Federal de Minas Gerais (UFMG)", "sameAs": ["https://www.linkedin.com/in/alexandrewwang/"], "worksFor": {"@id": "https://ifomme.pages.dev/#organizacao"}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#F4F4F4; --line:#EBEBEB;
+  --ink:#3B3B3B; --muted:#7A7A7A; --brand:#E5132E;
+  --display:"Nunito","Segoe UI",system-ui,sans-serif;
+  --body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141414; --surface:#1E1E1E; --sunk:#2A2A2A; --line:#333333;
+  --ink:#F2F2F2; --muted:#A8A8A8; --brand:#FF3B50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141414; --surface:#1E1E1E; --sunk:#2A2A2A; --line:#333333;
+  --ink:#F2F2F2; --muted:#A8A8A8; --brand:#FF3B50; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:56px 16px 80px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,9vw,64px);font-weight:900;letter-spacing:-.03em}
+h2{font-size:24px;font-weight:800;margin-top:48px}
+h3{font-size:17px;font-weight:800}
+p{margin:12px 0}
+.tag{display:inline-block;background:color-mix(in srgb, var(--brand) 12%, transparent);color:var(--brand);
+  font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.lead{font-size:20px;color:var(--muted);margin-top:16px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;
+  padding:14px 26px;border-radius:999px}
+.btn.ghost{background:none;color:inherit;border:1px solid var(--line)}
+.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.passos{counter-reset:p;list-style:none;padding:0;margin:16px 0}
+.passos li{counter-increment:p;position:relative;padding:10px 0 10px 44px}
+.passos li::before{content:counter(p);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:999px;
+  background:var(--sunk);color:var(--ink);font-family:var(--display);font-weight:800;display:grid;place-items:center;font-size:14px}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--display);font-weight:800}
+footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+a{color:var(--brand)}
+
+.pessoas{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:20px}
+.pessoa{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--surface)}
+.pessoa img{width:112px;height:112px;border-radius:999px;object-fit:cover;display:block;border:3px solid color-mix(in srgb, var(--brand) 25%, transparent)}
+.pessoa h3{font-size:22px;margin-top:14px}
+.papel{color:var(--brand);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 0}
+.pessoa p{color:var(--muted);font-size:15.5px}
+blockquote{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--sunk);font-style:italic;font-size:15.5px}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Quem fez</span>
+  <h1>As pessoas por trás do IFOMME</h1>
+  <p class="lead">Uma ideia de 2018 que virou aplicativo no Hack Brasil 2026, feita por duas pessoas que querem ver a doação chegar a quem precisa.</p>
+
+  <div class="pessoas">
+    <article class="pessoa" id="diego-muniz">
+      <img src="/time/diego-muniz.jpg" alt="Foto de Diego Muniz" width="112" height="112" loading="lazy">
+      <h3>Diego Muniz</h3>
+      <p class="papel">Cofundador</p>
+      <p>Entusiasta de tecnologia. Em 2018, teve a ideia de juntar tecnologia e caridade, mas a tecnologia da época ainda não ajudava: não existiam os agentes de IA que hoje fazem boa parte do trabalho. Em 2026, no Hack Brasil, tirou a ideia do papel junto com o Alexandre.</p>
+      <blockquote>"Queremos unir ONGs, instituições e pessoas interessadas em contribuir com o trabalho social, com tecnologia, design e segurança, para fazer impacto e atenuar a fome no Brasil."</blockquote>
+    </article>
+    <article class="pessoa" id="alexandre-wang">
+      <img src="/time/alexandre-wang.jpg" alt="Foto de Alexandre Wang" width="112" height="112" loading="lazy">
+      <h3>Alexandre Wang</h3>
+      <p class="papel">Cofundador</p>
+      <p>Farmacêutico pela UFMG, com 6 anos de supply chain na indústria da saúde, com passagens por Abbott, Hypera Pharma e Sanofi, e pelo varejo, na Cia. Hering. Trabalha com planejamento de demanda, dados e automação. No IFOMME, cuida da construção do aplicativo com IA e dos dados.</p>
+      <p><a href="https://www.linkedin.com/in/alexandrewwang/" target="_blank" rel="noopener">Ver o LinkedIn ↗</a></p>
+    </article>
+  </div>
+
+  <h2>Nossa história</h2>
+  <ol class="passos">
+    <li><b>2018.</b> Nasce a ideia de usar tecnologia para ligar quem quer ajudar a quem precisa.</li>
+    <li><b>Novembro de 2026.</b> No Hack Brasil, a ideia vira o IFOMME: um aplicativo no ar, com código aberto, regras de segurança alimentar e a ONG confirmando cada etapa da doação.</li>
+    <li><b>12 de dezembro de 2026.</b> Final presencial do Hack Brasil, na trilha Cultura &amp; economia criativa, com duas ONGs parceiras reais para o piloto: <a href="https://www.instagram.com/sejasoldado/" target="_blank" rel="noopener">@sejasoldado</a> e <a href="https://www.instagram.com/lacosdafraternidade/" target="_blank" rel="noopener">@lacosdafraternidade</a>.</li>
+  </ol>
+
+  <div class="acoes">
+    <a class="btn" href="/">Abrir o aplicativo</a>
+    <a class="btn ghost" href="/sobre">Como o IFOMME funciona</a>
+  </div>
+
+  <footer>
+    <p>Fotos e textos publicados com autorização dos dois cofundadores.</p>
+    <p>Código aberto sob licença MIT: <a href="https://github.com/ifomme-app/IFOME">github.com/ifomme-app/IFOME</a>.</p>
+  </footer>
+</main>
+<script src="assistente.js" defer></script>
+</body>
+</html>
