@@ -2,6 +2,13 @@
 
 > O IFOMME liga quem quer ajudar às ONGs do próprio bairro. A pessoa doa comida, roupa, material escolar, higiene, móveis ou tempo (voluntariado), e a ONG confirma cada etapa até o impacto chegar. Projeto finalista do Hack Brasil 2026, trilha Cultura & economia criativa.
 
+## Por que existe
+
+- 55 milhões de toneladas de comida vão para o lixo por ano no Brasil (Pacto Contra a Fome).
+- O país tem 879 mil organizações sociais ativas (Mapa das OSCs, IPEA, até 2023).
+- Os brasileiros doaram R$ 24 bilhões em 2024, mas a parcela de quem doa caiu de 75% para 67% (Pesquisa Doação Brasil).
+- Tem ONG de sobra e gente querendo ajudar. Falta os dois se acharem no mesmo bairro.
+
 ## Como navegar (para agentes e robôs)
 
 - Não precisa de login nem de cadastro. Ao abrir https://ifomme.pages.dev/ o app cria uma sessão anônima sozinho.
