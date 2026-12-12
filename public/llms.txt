@@ -2,6 +2,10 @@
 
 > O IFOMME liga quem quer ajudar às ONGs do próprio bairro. A pessoa doa comida, roupa, material escolar, higiene, móveis ou tempo (voluntariado), e a ONG confirma cada etapa até o impacto chegar. Projeto finalista do Hack Brasil 2026, trilha Cultura & economia criativa.
 
+## Trilha: Cultura & economia criativa
+
+O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que fizeram, agradecem, pedem ajuda e chamam para mutirões e eventos ("Vou participar"). Quem doa segue as ONGs, apoia e compartilha as publicações, e a Jornada (missões e níveis) mantém a pessoa participando.
+
 ## Por que existe
 
 - 55 milhões de toneladas de comida vão para o lixo por ano no Brasil (Pacto Contra a Fome).

@@ -102,7 +102,7 @@
       termos: ["para que serve", "o que e o ifomme", "como funciona", "hack brasil",
         "hackathon", "quem fez", "o que e", "o que é", "projeto", "serve"],
       resposta:
-        "O IFOMME conecta quem tem o que doar com instituições próximas e verificadas. Foi feito para o Hack Brasil 2026, na trilha de logística e automação. A página que explica o projeto é https://ifomme.pages.dev/sobre.",
+        "O IFOMME conecta quem tem o que doar com instituições próximas e verificadas. Foi feito para o Hack Brasil 2026 e é finalista na trilha Cultura & economia criativa: funciona como uma rede social do bairro, em que as ONGs contam no mural o que fizeram, chamam para mutirões e eventos, e a comunidade acompanha, segue e compartilha. A página que explica o projeto é https://ifomme.pages.dev/sobre.",
     },
     {
       termos: ["minha instituic", "sou de uma ong", "minha ong", "quero receber",
