@@ -63,7 +63,7 @@
       termos: ["responsabilidade", "15.224", "juridic", "processar", "ser processado",
         "passar mal", "intoxic", "advogado", "culpa", "lei"],
       resposta:
-        "Pela Lei 15.224 de 2025, arts. 16 e 17, em doação de alimentos o doador e o intermediário só respondem por dano se houver dolo, e a doação não configura relação de consumo. Essa lei revogou a Lei 14.016 de 2020.",
+        "Pela Lei 15.224 de 2025, arts. 16 e 17, a doação de alimentos só gera responsabilidade civil se houver dolo, e não configura relação de consumo. Essa proteção vale só para alimentos, não para as outras categorias. A lei revogou a Lei 14.016 de 2020.",
     },
     {
       termos: [
@@ -108,7 +108,7 @@
       termos: ["minha instituic", "sou de uma ong", "minha ong", "quero receber",
         "como participo", "quero me cadastrar", "cadastr"],
       resposta:
-        "A instituição publica o que precisa hoje, com quantidade, urgência e horário de recebimento, e passa por inspeção antes de ganhar o selo. Nesta demonstração os perfis de instituição, inspetor e equipe ficam disponíveis mediante aprovação da equipe.",
+        "A instituição publica o que precisa hoje, com quantidade, urgência e horário de recebimento, e passa por inspeção antes de ganhar o selo. Na primeira tela, Ver a área da ONG e Ver a área do inspetor abrem esses painéis em só leitura, com os dados fictícios, sem aprovar e sem conceder selo.",
     },
   ];
 

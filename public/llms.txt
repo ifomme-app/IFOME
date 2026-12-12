@@ -17,6 +17,7 @@ O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que
 
 - Não precisa de login nem de cadastro. Ao abrir https://ifomme.pages.dev/ o app cria uma sessão anônima sozinho.
 - Na primeira tela, escolha o perfil: "Quero doar", "Represento uma ONG" ou "Sou inspetor". Dá para trocar de perfil depois, na conta.
+- Para ver a área da ONG ou do inspetor sem aprovação da equipe, use "Ver a área da ONG" ou "Ver a área do inspetor". É só leitura, sobre os dados fictícios já cadastrados: não altera, não apaga, não aprova e não concede selo. Doações e conversas de outras pessoas não aparecem nessa vista.
 - As telas são trocadas pelo endereço depois do `#`:
   - Quem doa: `#mural`, `#doar`, `#ongs`, `#chat`, `#impacto`
   - ONG: `#mural`, `#minhaong`, `#chat`, `#ongs`
@@ -31,7 +32,7 @@ O IFOMME funciona como uma rede social do bairro: no mural, as ONGs contam o que
 - Ver a nota de compatibilidade de cada ONG (0 a 99), com o motivo escrito ao lado.
 - Acompanhar as cinco etapas: doação registrada, ONG confirmou, coleta ou entrega, recebida, impacto relatado.
 - Conversar com a ONG no chat do app.
-- Abrir duas janelas: uma doação feita numa aparece na outra em até 3 segundos.
+- Abrir duas janelas no mesmo navegador: uma doação feita numa aparece na outra em até 3 segundos. Outra pessoa não vê o texto da doação nem do chat.
 - Ver a inspeção de 8 itens que dá o selo de ONG verificada.
 
 ## O que o IFOMME não faz
@@ -48,6 +49,17 @@ Este site é o MVP. Os próximos passos são:
 - Localização por GPS, com permissão da pessoa, para ordenar as ONGs por distância. Na beta, a busca é pelo bairro e os quilômetros mostrados são de demonstração.
 - Vídeos curtos das ações das ONGs, com link para doar.
 
+## Perguntas frequentes
+
+- Posso doar comida pronta? Pode, se for refeição preparada ou excedente que não foi vendido e ainda está seguro para consumo, dentro da validade. Não pode resto que já foi servido ou manipulado por quem consumiu, nem produto vencido. Na hora de doar alimento, o app pede quem está doando, o tipo, a validade e uma declaração.
+- O IFOMME cobra algo? Não cobra para doar nem para a instituição usar o aplicativo, e não processa pagamento. Na categoria dinheiro, mostra a chave Pix da instituição e a pessoa paga pelo próprio banco. Na tela Planos e apoio, os valores são hipóteses em teste: o botão só registra interesse e nenhuma cobrança é feita.
+- Como a ONG é verificada? A instituição passa por uma inspeção de 8 itens antes de receber o selo de verificada. O resultado fica visível ao lado do nome: verificada, em inspeção ou aguardando inspeção. O selo pede pelo menos 80 pontos e a visita presencial.
+- Quem pode doar? Alimentos podem ser doados por pessoa física, supermercado, restaurante, bar, padaria, lanchonete, hospital, cooperativa ou indústria alimentícia. Além de comida, dá para doar roupa, material escolar, higiene, móveis, horas de voluntariado ou um Pix direto para a instituição.
+- Como a doação chega na instituição? No terceiro passo a pessoa escolhe coleta em casa, levar até a instituição ou deixar num ponto de coleta. Depois a doação tem cinco etapas, confirmadas por quem recebe: registrada, a instituição confirmou, coleta ou entrega, recebida e impacto relatado.
+- Preciso criar uma conta? Não. Não existe login nem senha. Ao abrir o site, o aplicativo cria uma sessão anônima. Na primeira tela a pessoa escolhe se quer doar, representar uma ONG ou atuar como inspetor. Representar uma ONG ou inspecionar, nesta demonstração, pede aprovação da equipe. Dá para ver esses painéis em só leitura, sem aprovar nem conceder selo.
+- Que dados o IFOMME guarda? Para usar, o aplicativo não pede nome, e-mail nem senha. A sessão fica num cookie que o JavaScript da página não lê. Preferências, pedidos de contato, doações e conversas só voltam para quem participa. Os dados de instituições e publicações desta demonstração são fictícios. A busca desta versão é pelo bairro informado; o GPS ainda não existe.
+- A lei protege qualquer doação? Não. Pela Lei 15.224/2025, a doação de alimentos só gera responsabilidade civil se houver dolo, e não configura relação de consumo. Roupa, higiene e as outras categorias não entram nessa proteção.
+
 ## Páginas
 
 - [Aplicativo](https://ifomme.pages.dev/): a demonstração completa
@@ -57,4 +69,4 @@ Este site é o MVP. Os próximos passos são:
 
 ## Técnica, em uma linha
 
-Cloudflare Pages com HTML, CSS e JavaScript sem framework, API em Pages Functions e banco Cloudflare D1. O servidor decide o que cada sessão pode alterar. Preferências e pedidos comerciais só voltam para quem os criou; instituições, mural e doações da demonstração continuam visíveis. O navegador nunca recebe chave de banco.
+Cloudflare Pages com HTML, CSS e JavaScript sem framework, API em Pages Functions e banco Cloudflare D1. O servidor decide o que cada sessão pode ver e alterar. Preferências, pedidos comerciais, doações e conversas só voltam para quem participa; instituições e o mural continuam visíveis. O navegador nunca recebe chave de banco.

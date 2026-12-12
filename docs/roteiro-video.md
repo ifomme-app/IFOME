@@ -1,6 +1,6 @@
 # Roteiro do vídeo
 
-> Atualização de 12/12/2026: este é o roteiro do vídeo da fase online, que cita a trilha de logística e automação. Na final, o IFOMME concorre em **Cultura & economia criativa**.
+> Atualização de 12/12/2026: o IFOMME concorre na final na trilha **Cultura & economia criativa**.
 
 **Um vídeo só, de até 3 minutos.** O mesmo link serve para o painel de créditos e
 para o formulário de submissão.
@@ -81,7 +81,7 @@ pela lista, parando na primeira, a Melhor ponte.
 Tela: passo 4, a lista de instituições ordenada por nota de compatibilidade.
 
 > Aqui está o coração do projeto, e é por isso que a gente concorre na trilha de
-> logística e automação. O app não devolve uma lista alfabética. Ele dá nota a
+> cultura e economia criativa. O app não devolve uma lista alfabética. Ele dá nota a
 > cada instituição para esta doação específica.
 >
 > Pesa quatro coisas: se a instituição pediu exatamente essa categoria, se o

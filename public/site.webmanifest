@@ -1,0 +1,15 @@
+{
+  "name": "IFOMME",
+  "short_name": "IFOMME",
+  "description": "Doação de alimentos que sobram para ONGs do bairro.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFDFA",
+  "theme_color": "#E11D2E",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

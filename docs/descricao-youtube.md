@@ -30,10 +30,11 @@ motivo escrito do lado, então o doador não precisa confiar na ordem: ele vê o
 porquê.
 
 Antes de confirmar, o app mostra o que pode e o que não pode ser doado e
-registra a declaração do doador. Pela Lei 15.224 de 2025, arts. 16 e 17, em
-doação de alimentos o doador e o intermediário só respondem por dano se houver
-dolo, e a doação não configura relação de consumo. Depois, a doação tem cinco
-etapas confirmadas por quem recebe, e os dois lados conversam dentro do app.
+registra a declaração do doador. Pela Lei 15.224 de 2025, arts. 16 e 17, a
+doação de alimentos só gera responsabilidade civil se houver dolo, e não
+configura relação de consumo. Essa proteção vale só para alimentos. Depois, a
+doação tem cinco etapas confirmadas por quem recebe, e os dois lados conversam
+dentro do app.
 
 Além de alimento, dá para doar roupa, material escolar, higiene, móveis, horas
 de voluntariado e dinheiro direto na chave Pix da instituição. O IFOMME não

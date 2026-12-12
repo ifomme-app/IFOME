@@ -58,7 +58,7 @@ A perda real é a latência da atualização, de instantânea para até 3 segund
 | Vídeo de até 3 minutos | **Pendente.** É do time |
 | Demo sem dados pessoais reais | Ok. Tudo é dado de exemplo, inclusive o CNPJ |
 | Sem tema proibido | Ok. Não há token, aposta nem captação de dinheiro, e o app não processa pagamento |
-| Uma trilha só | Submetido em Logística & automação (30/11). Na final de 12/12, concorre em **Cultura & economia criativa** |
+| Uma trilha só | **Cultura & economia criativa** (final de 12/12). O formulário de 30/11 dizia Logística & automação |
 | Zero commits entre 30/11 e 12/12 | Não. A final de 12/12 teve commits neste repositório |
 
 ## O que falta
