@@ -690,7 +690,7 @@ function vMural(){
   <div class="lojas">${perto.slice(0,6).map(loja).join("")||'<div class="panel muted">Nenhuma ONG cadastrada ainda. Cadastre a primeira na aba ONGs e ela aparece aqui.</div>'}</div>
   <div class="sec"><h2>Mural de ações</h2><button data-go="doar">Quero doar</button></div>
   <div class="muralgrid"><div class="feed">
-   ${canPost?`<div class="panel composer"><span class="label">Publicar no mural</span>
+   ${canPost?`<div class="panel composer"><label class="label" for="cText">Publicar no mural</label>
     <textarea id="cText" placeholder="Conte uma ação realizada, peça ajuda ou divulgue um evento…" style="margin-top:8px"></textarea>
     <div class="row"><select id="cOng" aria-label="Publicar como">${postOngs.map(o=>`<option value="${o.id}">${esc(o.nome)}</option>`).join("")}</select>
     <select id="cTipo" aria-label="Tipo">${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("")}</select>
@@ -721,7 +721,7 @@ function post(p){
    </div></article>`;
 }
 
-/* ---------- regras de doação de alimentos (Leis 14.016/2020 e 15.224/2025) ---------- */
+/* ---------- regras de doação de alimentos (Lei 15.224/2025) ---------- */
 const QUEM=["Pessoa física","Supermercado","Restaurante","Bar","Padaria","Lanchonete","Hospital","Cooperativa","Indústria alimentícia","Outro estabelecimento que produz ou fornece alimentos"];
 const ATIPO=[["natura","In natura (frutas, legumes, verduras)"],["indust","Industrializado"],["pronta","Refeição pronta ou preparada"]];
 const DECL=["Os alimentos estão dentro do prazo de validade e foram conservados conforme as orientações do fabricante.","A integridade e a segurança sanitária estão preservadas, mesmo que a embalagem ou a aparência tenham algum dano.","Não são restos: nunca foram servidos nem manipulados por consumidor final.","A doação é gratuita, sem nenhuma cobrança de quem recebe."];
