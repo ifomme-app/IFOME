@@ -12,6 +12,7 @@
  *   PUT    /api/doc/<colecao>/<id> grava o documento
  *   PATCH  /api/doc/<colecao>/<id> mescla campos no documento
  *   DELETE /api/doc/<colecao>/<id> apaga o documento
+ *   GET    /api/cep/<cep>          bairro e cidade de um CEP (para ordenar as ONGs)
  *
  * Sessão: cookie HttpOnly `ifomme_uid`. Não há senha. A demonstração usa essa
  * sessão anônima. O cookie identifica a visita; não autoriza a mudar dados
@@ -51,7 +52,7 @@ const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
 const CATS = new Set(["alimentos", "roupas", "dinheiro", "voluntariado", "material", "higiene", "moveis"]);
 const TIPOS_POST = new Set(["urgente", "realizada", "evento", "agradecimento"]);
 const CAMPOS_ONG = new Set(["needs", "desc", "horario", "pix", "coleta", "aceita", "pendDoc"]);
-const CAMPOS_INSP = new Set(["insp", "status", "nota", "pendDoc", "inspObs", "inspTs"]);
+const CAMPOS_INSP = new Set(["insp", "status", "nota", "pendDoc", "inspObs", "inspTs", "geo"]);
 const STATUS_ONG = new Set(["pendente", "inspecao", "verificado"]);
 const PESOS = { cnpj: 15, est: 10, contas: 20, visita: 25, fotos: 5, sanit: 10, ref: 10, benef: 5 };
 const APAGAR = Symbol("apagar");
@@ -440,7 +441,22 @@ function notaInsp(insp) {
   return soma;
 }
 
+/**
+ * Ponto da ONG, gravado pelo inspetor na visita. A ONG é um lugar público;
+ * a localização de quem doa nunca chega aqui, fica só no aparelho da pessoa.
+ */
+function geoValido(v) {
+  if (!ehObjetoSimples(v)) throw new HttpErro("Localização inválida.", 400);
+  const lat = Number(v.lat);
+  const lng = Number(v.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+    throw new HttpErro("Localização inválida.", 400);
+  }
+  return { lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, ts: Date.now() };
+}
+
 function validarInsp(parcial, junto) {
+  if ("geo" in parcial) junto.geo = geoValido(parcial.geo);
   if ("status" in parcial && !STATUS_ONG.has(parcial.status)) throw new HttpErro("Situação inválida.", 400);
   if ("pendDoc" in parcial && typeof parcial.pendDoc !== "boolean") throw new HttpErro("Aviso inválido.", 400);
   if ("inspObs" in parcial) junto.inspObs = textoAte(parcial.inspObs, 1000);
@@ -561,7 +577,9 @@ async function decidir(db, uid, pid, nome, id, metodo, corpo, cache) {
   const admin = await adminDe(db, uid, cache);
 
   if (nome === "me" || POR_USUARIO.has(nome)) {
-    if (id !== pid && !admin) throw new HttpErro("Este documento não é seu.", 403);
+    // Em "me" o id é só o nome do documento (prefs, por exemplo): a linha já
+    // fica presa ao cookie da visita na tabela user_data.
+    if (nome !== "me" && id !== pid && !admin) throw new HttpErro("Este documento não é seu.", 403);
     if (metodo === "DELETE") return APAGAR;
     let dados = corpo;
     if (metodo === "PATCH") {
@@ -645,6 +663,52 @@ async function decidir(db, uid, pid, nome, id, metodo, corpo, cache) {
   throw new HttpErro("Coleção desconhecida.", 404);
 }
 
+/**
+ * Bairro e cidade de um CEP. O servidor pergunta ao ViaCEP (e ao BrasilAPI se
+ * o primeiro falhar) para que o aparelho da pessoa não fale com terceiros.
+ * Só o CEP sai daqui. As coordenadas desses serviços costumam ser o centro da
+ * cidade, por isso não são usadas: a distância em km vem só do GPS.
+ */
+async function buscarCep(cep, context) {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const chave = new Request(`https://cep.ifomme.cache/${cep}`);
+  if (cache) {
+    const guardado = await cache.match(chave);
+    if (guardado) return guardado.json();
+  }
+  const cabecalho = { "user-agent": "IFOMME (https://ifomme.pages.dev)", accept: "application/json" };
+  let achado = null;
+  try {
+    const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`, { headers: cabecalho });
+    if (r.ok) {
+      const d = await r.json();
+      if (d && !d.erro && d.localidade) achado = { cep, bairro: d.bairro || "", cidade: d.localidade, uf: d.uf || "" };
+    }
+  } catch {}
+  if (!achado) {
+    try {
+      const r = await fetch(`https://brasilapi.com.br/api/cep/v1/${cep}`, { headers: cabecalho });
+      if (r.ok) {
+        const d = await r.json();
+        if (d && d.city) achado = { cep, bairro: d.neighborhood || "", cidade: d.city, uf: d.state || "" };
+      }
+    } catch {}
+  }
+  if (!achado) return null;
+  achado.bairro = String(achado.bairro).slice(0, 60);
+  achado.cidade = String(achado.cidade).slice(0, 60);
+  achado.uf = String(achado.uf).slice(0, 2);
+  if (cache) {
+    const resposta = new Response(JSON.stringify(achado), {
+      headers: { "content-type": "application/json", "cache-control": "max-age=2592000" },
+    });
+    const guardar = cache.put(chave, resposta);
+    if (context && context.waitUntil) context.waitUntil(guardar);
+    else await guardar;
+  }
+  return achado;
+}
+
 /** Carimbo de versão por coleção. O cliente só busca de novo o que mudou. */
 async function versoes(db, uid, pid) {
   const saida = {};
@@ -697,6 +761,15 @@ export async function onRequest(context) {
       const docs = [];
       for (const l of linhas) docs.push({ id: await ocultarTexto(l.id), data: await ocultar(analisar(l.data)) });
       return json({ docs }, { headers: cabecalhos });
+    }
+
+    if (partes[0] === "cep" && partes.length === 2 && request.method === "GET") {
+      if (rajada("cep:" + uid, 10, 60000)) return erro("Muitas buscas de CEP. Espere um minuto.", 429, cabecalhos);
+      const cep = (partes[1] || "").replace(/\D/g, "");
+      if (cep.length !== 8) return erro("CEP inválido.", 400, cabecalhos);
+      const achado = await buscarCep(cep, context);
+      if (!achado) return erro("CEP não encontrado.", 404, cabecalhos);
+      return json(achado, { headers: cabecalhos });
     }
 
     if (partes[0] === "doc" && partes.length === 3) {

@@ -3,6 +3,10 @@
 -- Todas as instituições são fictícias. Nenhum CNPJ, endereço, chave Pix ou
 -- pessoa real aparece aqui, como o regulamento do evento exige.
 --
+-- O campo geo é um ponto aproximado do bairro de cada instituição fictícia,
+-- como se o inspetor o tivesse gravado na visita. O Instituto Semear ainda não
+-- foi visitado e por isso não tem geo.
+--
 -- As datas são relativas ao momento em que o arquivo roda, então o mural
 -- nunca aparece com publicações de um ano atrás.
 --
@@ -11,7 +15,7 @@
 insert into ongs (id, data) values
 ('casa-do-caminho', json_object(
   'nome','Casa do Caminho','causa','Fome','bairro','Brás','cidade','São Paulo',
-  'km',1.2,'status','verificado','nota',96,'benef',320,'indic',14,
+  'km',1.2,'geo',json_object('lat',-23.5446,'lng',-46.6168,'ts',(unixepoch()-26*86400)*1000),'status','verificado','nota',96,'benef',320,'indic',14,
   'aceita', json_array('alimentos','higiene','roupas'),
   'needs', json_array(
     json_object('i','Arroz e feijão','c','alimentos','q',80,'m',1),
@@ -24,7 +28,7 @@ insert into ongs (id, data) values
 
 ('rede-maos-dadas', json_object(
   'nome','Rede Mãos Dadas','causa','Crianças','bairro','Capão Redondo','cidade','São Paulo',
-  'km',3.4,'status','verificado','nota',91,'benef',180,'indic',9,
+  'km',3.4,'geo',json_object('lat',-23.6727,'lng',-46.794,'ts',(unixepoch()-20*86400)*1000),'status','verificado','nota',91,'benef',180,'indic',9,
   'aceita', json_array('alimentos','material','roupas','voluntariado'),
   'needs', json_array(
     json_object('i','Material escolar para o reforço','c','material','q',60,'m',1),
@@ -37,7 +41,7 @@ insert into ongs (id, data) values
 
 ('abrigo-sao-jose', json_object(
   'nome','Abrigo São José','causa','Pessoas em situação de rua','bairro','Santa Cecília','cidade','São Paulo',
-  'km',2.1,'status','verificado','nota',98,'benef',95,'indic',21,
+  'km',2.1,'geo',json_object('lat',-23.5389,'lng',-46.6503,'ts',(unixepoch()-30*86400)*1000),'status','verificado','nota',98,'benef',95,'indic',21,
   'aceita', json_array('alimentos','roupas','higiene','dinheiro'),
   'needs', json_array(
     json_object('i','Cobertores e agasalhos','c','roupas','q',120,'m',1),
@@ -50,7 +54,7 @@ insert into ongs (id, data) values
 
 ('cozinha-da-vila', json_object(
   'nome','Cozinha da Vila','causa','Fome','bairro','Vila Mariana','cidade','São Paulo',
-  'km',4.8,'status','inspecao','nota',0,'benef',60,'indic',3,
+  'km',4.8,'geo',json_object('lat',-23.5837,'lng',-46.6327,'ts',(unixepoch()-5*86400)*1000),'status','inspecao','nota',0,'benef',60,'indic',3,
   'aceita', json_array('alimentos'),
   'needs', json_array(
     json_object('i','Excedente de padaria no fim do dia','c','alimentos','q',20,'m',1),
@@ -62,7 +66,7 @@ insert into ongs (id, data) values
 
 ('lar-das-avos', json_object(
   'nome','Lar das Avós','causa','Idosos','bairro','Penha','cidade','São Paulo',
-  'km',7.3,'status','verificado','nota',88,'benef',48,'indic',6,
+  'km',7.3,'geo',json_object('lat',-23.5237,'lng',-46.5438,'ts',(unixepoch()-15*86400)*1000),'status','verificado','nota',88,'benef',48,'indic',6,
   'aceita', json_array('alimentos','higiene','voluntariado'),
   'needs', json_array(
     json_object('i','Alimentos de consistência pastosa','c','alimentos','q',25,'m',1),

@@ -20,7 +20,7 @@ Já cadastramos duas ONGs parceiras, validadas e em operação: @sejasoldado (ht
 - Missão: Fazer a doação chegar a quem precisa, perto de quem doa. O IFOMME liga quem tem comida, roupa ou tempo às ONGs verificadas do próprio bairro, com segurança e com cada etapa confirmada por quem recebe.
 - Visão: Um Brasil em que comida boa não vai para o lixo enquanto alguém passa fome, e em que cada bairro tem a sua rede de doação, viva no dia a dia da comunidade.
 - Valores: transparência (a ONG confirma cada etapa e conta no que a doação virou. O código do app é aberto); confiança (nenhuma instituição ganha o selo sem a inspeção de 8 itens, 80 de 100 pontos e visita presencial); segurança (as regras de segurança alimentar e a Lei 15.224/2025 aparecem antes de cada doação de alimento); proximidade (a doação fica no bairro, entre vizinhos, com a ONG que já conhece quem precisa); simplicidade (abre e usa, sem cadastro, sem senha e sem pedir dados pessoais); comunidade e cultura (o mural e os mutirões transformam a doação em encontro do bairro).
-- Metas, em ordem (ainda não existem no app): Agora, no piloto. Levar as duas ONGs parceiras, @sejasoldado e @lacosdafraternidade, para dentro do app, com inspeção completa e doações reais acompanhadas etapa por etapa. Próximo passo. Abrir ao público com localização por GPS, com permissão da pessoa, e levar a doação para o WhatsApp, por áudio, sem precisar baixar app. Depois. Organizar a rota de coleta dos voluntários e oferecer às empresas um relatório de impacto das doações. Para crescer. Levar a rede para outros bairros e cidades, com cada nova ONG passando pela mesma inspeção.
+- Metas, em ordem (ainda não existem no app): Agora, no piloto. Levar as duas ONGs parceiras, @sejasoldado e @lacosdafraternidade, para dentro do app, com inspeção completa e doações reais acompanhadas etapa por etapa. Próximo passo. Abrir ao público e levar a doação para o WhatsApp, por áudio, sem precisar baixar app. Depois. Organizar a rota de coleta dos voluntários e oferecer às empresas um relatório de impacto das doações. Para crescer. Levar a rede para outros bairros e cidades, com cada nova ONG passando pela mesma inspeção.
 - Página: https://ifomme.pages.dev/sobre#missao
 
 ## Como navegar (para agentes e robôs)
@@ -44,11 +44,12 @@ Já cadastramos duas ONGs parceiras, validadas e em operação: @sejasoldado (ht
 - Conversar com a ONG no chat do app.
 - Abrir duas janelas: uma doação feita numa aparece na outra em até 3 segundos.
 - Ver a inspeção de 8 itens que dá o selo de ONG verificada.
+- Ligar a localização do celular e ver as ONGs da mais perto para a mais longe. Sem GPS, o CEP acha o bairro e põe as ONGs dele primeiro.
 
 ## O que o IFOMME não faz
 
 - Não processa pagamento: mostra a chave Pix da ONG e a pessoa paga pelo próprio banco.
-- Nesta versão beta a busca é pelo bairro informado, e as distâncias em km são de demonstração. A localização por GPS entra na abertura ao público.
+- Não guarda onde a pessoa está: a localização do celular fica só no aparelho e serve só para calcular a distância até as ONGs. A distância usa o ponto que o inspetor grava na visita à ONG; ONG ainda não visitada aparece sem distância.
 - Não guarda senha: não existe login.
 
 ## Futuras implementações (ainda não existem)
@@ -56,7 +57,6 @@ Já cadastramos duas ONGs parceiras, validadas e em operação: @sejasoldado (ht
 Este site é o MVP. Os próximos passos são:
 
 - Doar pelo WhatsApp: a pessoa manda um áudio e o mesmo assistente do site registra a doação, sem baixar app.
-- Localização por GPS, com permissão da pessoa, para ordenar as ONGs por distância. Na beta, a busca é pelo bairro e os quilômetros mostrados são de demonstração.
 - Vídeos curtos das ações das ONGs, com link para doar.
 
 ## Páginas

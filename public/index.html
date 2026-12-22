@@ -553,8 +553,15 @@ const saveSeen=()=>{try{localStorage.setItem("ifomme-seen",JSON.stringify(SEEN))
 const MODO={coleta:"Coleta em casa",entrega:"Doador leva até a instituição",ponto:"Ponto de coleta"};
 const NEXT=["Confirmar doação","Coleta ou entrega combinada","Marcar como recebida","Relatar impacto"];
 const sameB=o=>state.local&&String(o.bairro||"").toLowerCase().trim()===state.local.toLowerCase().trim()?1:0;
-const near=(a,b)=>(sameB(b)-sameB(a))||((a.km||99)-(b.km||99));
-const dist=o=>o.km?o.km.toFixed(1).replace(".",",")+" km":esc(o.bairro);
+/* Localização de quem doa: fica só neste aparelho, nunca vai ao servidor. */
+const POS_KEY="ifomme_pos";
+let POS=(()=>{try{const p=JSON.parse(localStorage.getItem(POS_KEY)||"null");return p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)?p:null}catch(e){return null}})();
+function setPos(p){POS=p;try{p?localStorage.setItem(POS_KEY,JSON.stringify(p)):localStorage.removeItem(POS_KEY)}catch(e){}}
+const kmDe=o=>{const g=o&&o.geo;if(!POS||!g||!Number.isFinite(g.lat)||!Number.isFinite(g.lng))return null;const r=x=>x*Math.PI/180,dLa=r(g.lat-POS.lat),dLo=r(g.lng-POS.lng),a=Math.sin(dLa/2)**2+Math.cos(r(POS.lat))*Math.cos(r(g.lat))*Math.sin(dLo/2)**2;return 12742*Math.asin(Math.sqrt(a))};
+const fmtKm=k=>k<1?"a "+Math.max(100,Math.round(k*10)*100)+" m":"a "+(k<10?k.toFixed(1).replace(".",","):Math.round(k))+" km";
+const near=(a,b)=>{const ka=kmDe(a),kb=kmDe(b);if(ka!=null&&kb!=null)return ka-kb;if(ka!=null)return -1;if(kb!=null)return 1;return (sameB(b)-sameB(a))||((a.km||99)-(b.km||99))};
+const dist=o=>{const k=kmDe(o);return k!=null?fmtKm(k):esc(o.bairro)};
+const GEO_ERRO=e=>e&&e.code===1?"Sem permissão para usar a localização. Libere nas configurações do navegador ou use o CEP.":"Não deu para pegar a localização agora. Tente de novo ao ar livre ou use o CEP.";
 function putMap(col,docId,field,key,val){const cur=MAPS[col][docId]||{};MAPS={...MAPS,[col]:{...MAPS[col],[docId]:{...cur,[field]:{...(cur[field]||{}),[key]:val}}}};
  if(db&&uid){const k=col+"/"+docId,create=!known.has(k);known.add(k);const body={[field]:{[key]:val}};wq[k]=(wq[k]||Promise.resolve()).then(()=>W(create?db.doc(k).set(body):db.doc(k).update(body)))}}
 function recOk(r,ong){const a=APR[r];return (!!a&&(a.tipo==="equipe"||(a.tipo==="ong"&&a.ong===ong)))||(r===meKey()&&(isAdmin||!db))}
@@ -583,7 +590,19 @@ function events(){if(!ready)return [];const ev=[],r=role(),me=meKey();
 function impCard(){if(!navFor().includes("impacto"))return "";const n=MINE.length;return `<div class="panel impact"><span class="label">Sua ponte até agora</span>${n?`<div class="big num" style="margin-top:8px">${n} ${n===1?"doação":"doações"}</div><p style="margin:6px 0 12px;opacity:.9">ajudaram cerca de ${MINE.reduce((s,d)=>s+impacto(d),0)} pessoas (estimativa).</p><button class="btn sm ghost" data-go="impacto">Acompanhar entregas</button>`:`<p style="margin:8px 0 12px;font-family:var(--display);font-weight:800;font-size:19px;line-height:1.2">Faça sua primeira doação e acompanhe cada etapa.</p><button class="btn sm ghost" data-go="doar">Quero doar</button>`}</div>`}
 function canDel(p){const r=role();return r==="equipe"||(r==="ong"&&p.ong===myOng())}
 function exPanel(){const n=ONGS.filter(o=>o.exemplo).length+POSTS.filter(p=>p.exemplo).length;if(!n)return "";return `<div class="panel"><h3 style="font-size:17px;margin-bottom:4px">Dados de exemplo</h3><p class="muted" style="margin:0 0 12px;font-size:13.5px">Há ${n} registros fictícios de demonstração (instituições e publicações marcadas como Exemplo). Apague antes de cadastrar instituições reais.</p><button class="btn ghost" data-purge="1">${state.purge?"Confirmar: apagar os "+n+" registros":"Apagar dados de exemplo"}</button></div>`}
-function formLocal(){drawer(`<h2 style="font-size:22px">Onde você está?</h2><p class="muted" style="margin:0">Usamos o bairro para mostrar primeiro as instituições mais próximas de você.</p><form id="fLoc" style="display:flex;flex-direction:column;gap:12px"><div class="field"><label for="lb">Bairro</label><input class="inp" id="lb" value="${esc(state.local||"")}" placeholder="Ex.: Capão Redondo" maxlength="60"></div><button class="btn" type="submit">Salvar</button></form>`);
+function formLocal(){drawer(`<h2 style="font-size:22px">Onde você está?</h2><p class="muted" style="margin:0">Assim as instituições mais perto de você aparecem primeiro.</p>
+ <div style="display:flex;flex-direction:column;gap:8px"><button class="btn" type="button" id="gpsOn">${POS?"Atualizar minha localização":"Usar a localização do celular"}</button>${POS?'<button class="btn ghost" type="button" id="gpsOff">Desligar a localização</button>':""}
+ <p class="muted" style="margin:0;font-size:13px">A sua localização fica só neste aparelho. O IFOMME não guarda nem mostra onde você está, e mostra só a distância até as ONGs.</p></div>
+ <form id="fCep" style="display:flex;flex-direction:column;gap:8px"><div class="field"><label for="cep">Sem GPS? Digite o seu CEP</label><input class="inp" id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"></div><button class="btn ghost" type="submit">Achar meu bairro</button></form>
+ <form id="fLoc" style="display:flex;flex-direction:column;gap:12px"><div class="field"><label for="lb">Bairro</label><input class="inp" id="lb" value="${esc(state.local||"")}" placeholder="Ex.: Capão Redondo" maxlength="60"></div><button class="btn" type="submit">Salvar</button></form>`);
+ $("#gpsOn").addEventListener("click",e=>{const b=e.currentTarget;if(!navigator.geolocation){toast("Este navegador não informa a localização. Use o CEP ou o bairro.");return}b.disabled=true;b.textContent="Procurando sua localização...";
+  navigator.geolocation.getCurrentPosition(p=>{setPos({lat:Math.round(p.coords.latitude*1e3)/1e3,lng:Math.round(p.coords.longitude*1e3)/1e3,ts:Date.now()});closeLayer();toast("Localização ligada. As ONGs mais perto aparecem primeiro.");render()},
+  err=>{b.disabled=false;b.textContent="Usar a localização do celular";toast(GEO_ERRO(err))},{enableHighAccuracy:false,timeout:15000,maximumAge:600000})});
+ const off=$("#gpsOff");if(off)off.addEventListener("click",()=>{setPos(null);closeLayer();toast("Localização desligada e apagada deste aparelho");render()});
+ $("#fCep").addEventListener("submit",async e=>{e.preventDefault();const c=$("#cep").value.replace(/\D/g,"");if(c.length!==8){toast("O CEP tem 8 números");return}
+  try{const r=await fetch("/api/cep/"+c,{credentials:"same-origin"});const d=await r.json();if(!r.ok)throw new Error(d.erro||"CEP não encontrado");
+   if(!d.bairro){toast("Achamos "+d.cidade+", mas este CEP não informa o bairro. Digite o bairro abaixo.");return}
+   state.local=d.bairro;savePrefs();closeLayer();toast("Bairro "+d.bairro+", "+d.cidade+". As ONGs dele aparecem primeiro.");render()}catch(err){toast(err.message||"Não deu para buscar o CEP agora")}});
  $("#fLoc").addEventListener("submit",e=>{e.preventDefault();state.local=$("#lb").value.trim();savePrefs();closeLayer();toast(state.local?"Bairro salvo":"Bairro removido");render()})}
 
 /* ---------- jornada: níveis, XP e missões (tudo calculado de ações reais) ---------- */
@@ -592,7 +611,7 @@ const MASC='<svg class="masc" viewBox="0 0 64 64" aria-hidden="true"><path d="M3
 function hasGame(){return navFor().includes("impacto")}
 function game(){const ongsN=new Set(MINE.map(d=>d.ong)).size,M=[
  {id:"perfil",t:"Escolha seu perfil",w:"Doador, instituição ou inspetor: cada um vê as suas áreas.",xp:10,done:!!myReq()||isAdmin,a:'data-go="conta"'},
- {id:"bairro",t:"Informe seu bairro",w:"Assim as instituições mais próximas aparecem primeiro.",xp:10,done:!!state.local,a:'data-open="local"'},
+ {id:"bairro",t:"Informe seu bairro",w:"Assim as instituições mais próximas aparecem primeiro.",xp:10,done:!!(state.local||POS),a:'data-open="local"'},
  {id:"seguir",t:"Siga uma instituição",w:"As ações dela passam a aparecer no seu mural.",xp:15,done:follows.size>0,a:'data-go="ongs"'},
  {id:"doar",t:"Faça sua primeira doação",w:"Em 4 passos o app encontra quem mais precisa do que você tem.",xp:30,done:MINE.length>0,a:'data-go="doar"'},
  {id:"chat",t:"Converse com uma instituição",w:"Combine a coleta ou tire dúvidas direto pelo chat.",xp:15,done:threadList("me").length>0,a:'data-go="chat"'},
@@ -680,7 +699,7 @@ function vMural(){
   const urg=ONGS.flatMap(o=>o.needs.filter(n=>n.urg).map(n=>({o,n}))).sort((a,b)=>near(a.o,b.o));
   const tot=MINE.length;
   const perto=ONGS.slice().sort(near),rl=role(),canPost=rl==="ong"||rl==="equipe",postOngs=rl==="ong"?ONGS.filter(o=>o.id===myOng()):ONGS;
-  return `${onb()?"":lead(true)}${VIDEO_CARD}${missionBanner()}<button class="addr" type="button" data-open="local"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${state.local?`Doando a partir de <b>${esc(state.local)}</b>`:"<b>Informe seu bairro</b> para ver quem está perto"} ▾</button>
+  return `${onb()?"":lead(true)}${VIDEO_CARD}${missionBanner()}<button class="addr" type="button" data-open="local"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${POS?"<b>Localização ligada</b>: ONGs mais perto primeiro":state.local?`Doando a partir de <b>${esc(state.local)}</b>`:"<b>Use sua localização</b> para ver quem está perto"} ▾</button>
   <div class="rowscroll" aria-label="Categorias de doação">${CATS.map(c=>`<button class="circ" type="button" data-catgo="${c.k}"><span class="c">${svg(c.i)}</span>${c.n.split(" ")[0]}</button>`).join("")}</div>
   <div class="rowscroll" aria-label="Campanhas">${campBanners()}
    <button class="banner" data-catgo="roupas" style="background:var(--brand);color:var(--brand-ink)"><i></i><i></i><b>Doe agasalhos</b><span>Cobertores e roupas de frio em bom estado para quem mais precisa.</span></button>
@@ -750,7 +769,7 @@ function score(o,w){
   if(n){s+=40;why.push("Precisa de "+n.i.toLowerCase());if(n.urg){s+=15;why.push("Urgente")}}
   else if(o.aceita.includes(w.cat)){s+=25;why.push("Aceita essa categoria")}
   else return null;
-  if(sameB(o)){s+=25;why.push("No seu bairro")}else if(o.km){s+=Math.max(0,25-o.km*1.6);why.push(o.km.toFixed(1).replace(".",",")+" km")}else{s+=8;why.push(o.bairro)}
+  {const k=kmDe(o);if(k!=null){s+=Math.max(0,25-k*1.6);why.push(fmtKm(k))}else if(sameB(o)){s+=25;why.push("No seu bairro")}else{s+=8;why.push(o.bairro)}}
   s+=o.status==="verificado"?20:o.status==="inspecao"?8:0;
   if(w.modo==="coleta"&&o.coleta){s+=5;why.push("Faz coleta")}
   return {o,s:Math.min(99,Math.round(s)),why};
@@ -791,7 +810,7 @@ function vOngs(){
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-open="indicar">Indicar uma ONG</button><button class="btn" data-open="cadastrar">Cadastrar minha ONG</button></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="chips">${causas.map(c=>`<button class="chip" data-causa="${esc(c)}" aria-pressed="${state.causa===c}">${c==="todas"?"Todas as causas":esc(c)}</button>`).join("")}</div>
    <label style="display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;margin-left:auto"><input type="checkbox" id="soV" ${state.soVerif?"checked":""}> Só verificadas</label></div>
-  <div class="ongs">${os.map(o=>`<article class="ong"><div class="phead">${av(o)}<div class="who"><h3>${esc(o.nome)}</h3><span class="meta">${esc(o.causa)} · ${esc(o.bairro)}${o.km?" · "+dist(o):""}</span></div></div>
+  <div class="ongs">${os.map(o=>`<article class="ong"><div class="phead">${av(o)}<div class="who"><h3>${esc(o.nome)}</h3><span class="meta">${esc(o.causa)} · ${esc(o.bairro)}${kmDe(o)!=null?" · "+dist(o):""}</span></div></div>
    <div>${status(o)} <span class="pill p-neutral num">${o.indic} indicações</span></div>
    ${o.needs.map(n=>`<div><div style="display:flex;justify-content:space-between;font-size:13px;gap:8px"><span>${esc(n.i)}${n.urg?' <span class="pill p-crit">urgente</span>':""}</span><span class="num muted">${pct(n.q,n.m)}%</span></div><div class="bar ${n.urg?"urg":""}" style="margin-top:5px"><i style="width:${pct(n.q,n.m)}%"></i></div></div>`).join("")}
    <div class="foot"><button class="btn sm" data-quick="${o.id}|${o.needs[0].c}">Doar</button><button class="btn sm ghost" data-chat="${o.id}">Conversar</button><button class="btn sm ghost" data-ong="${o.id}">Ver perfil</button><button class="btn sm ghost" data-follow="${o.id}" aria-pressed="${follows.has(o.id)}">${follows.has(o.id)?"Seguindo":"Seguir"}</button></div></article>`).join("")||'<div class="panel muted">Nenhuma ONG encontrada. Limpe a busca ou os filtros.</div>'}</div>`;
@@ -851,6 +870,7 @@ function vInsp(){
    <div class="phead">${av(o)}<div class="who"><h2 style="font-size:20px">${esc(o.nome)}</h2><span>${esc(o.causa)} · ${esc(o.bairro)}, ${esc(o.cidade)}${o.cnpj?" · CNPJ "+esc(o.cnpj):""}</span></div></div>
    <div class="gauge"><div class="big num">${sc}<span style="font-size:18px" class="muted">/100</span></div><div style="flex:1;min-width:160px"><div class="bar"><i style="width:${sc}%"></i></div><div style="margin-top:8px"><span class="pill ${lvl[1]}">${lvl[0]}</span> <span class="muted" style="font-size:13px">Selo liberado a partir de 80 pontos, com visita obrigatória.</span></div></div></div>
    <div>${CHECKS.map(k=>`<label class="check"><input type="checkbox" data-chk="${k.k}" ${c[k.k]?"checked":""}><div><b>${k.t}</b><div class="muted" style="font-size:13px">${k.d}</div></div><span class="w num">${k.w} pts</span></label>`).join("")}</div>
+   <div class="field"><span class="label">Localização da instituição</span><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="muted" style="font-size:13px;flex:1;min-width:200px">${o.geo&&Number.isFinite(o.geo.lat)?"Gravada na visita"+(o.geo.ts?" de "+new Date(o.geo.ts).toLocaleDateString("pt-BR"):"")+". É ela que calcula a distância para quem doa.":"Ainda não gravada. Na visita, na porta da instituição, toque no botão ao lado."}</span><button class="btn sm ghost" type="button" data-geo="${o.id}">${o.geo?"Gravar de novo":"Gravar a localização daqui"}</button></div></div>
    <div class="field"><label for="obs">Observações do inspetor</label><textarea class="inp" id="obs" rows="3" placeholder="Ex.: cozinha em boas condições, cadastro de famílias atualizado.">${esc(o.inspObs||"")}</textarea></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-approve="${o.id}" ${sc>=80&&c.visita?"":"disabled"}>Conceder selo de verificada</button><button class="btn ghost" data-pend="${o.id}">Pedir documentos à ONG</button></div>
   </div></div>`;
@@ -899,7 +919,7 @@ function confirmar(id){const o=byId(id),w=state.wiz,c=CATS.find(x=>x.k===w.cat);
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-go],[data-f],[data-like],[data-share],[data-rsvp],[data-quick],[data-catgo],[data-cat],[data-lead],[data-campdel],[data-tip],[data-chat],[data-thread],[data-step],[data-talk],[data-delpost],[data-purge],[data-recom],[data-docok],[data-ev],[data-setrole],[data-viewas],[data-apr],[data-rev],[data-needurg],[data-needdel],[data-savedesc],[data-cmode],[data-cback],[data-qmsg],[data-modo],[data-wiz],[data-pick],[data-causa],[data-ong],[data-follow],[data-open],[data-sel],[data-approve],[data-pend],[data-adv],[data-close]");
+ const t=e.target.closest("[data-go],[data-f],[data-like],[data-share],[data-rsvp],[data-quick],[data-catgo],[data-cat],[data-lead],[data-campdel],[data-tip],[data-chat],[data-thread],[data-step],[data-talk],[data-delpost],[data-purge],[data-recom],[data-docok],[data-ev],[data-setrole],[data-viewas],[data-apr],[data-rev],[data-needurg],[data-needdel],[data-savedesc],[data-cmode],[data-cback],[data-qmsg],[data-modo],[data-wiz],[data-pick],[data-causa],[data-ong],[data-follow],[data-open],[data-sel],[data-geo],[data-approve],[data-pend],[data-adv],[data-close]");
  if(!t)return;const d=t.dataset;
  if(d.close!==undefined){if(e.target===t||t.classList.contains("x"))closeLayer();return}
  if(d.go){e.preventDefault();closeLayer();go(d.go)}
@@ -940,6 +960,9 @@ document.addEventListener("click",e=>{
  else if(d.cback!==undefined){state.chat.ong=null;render()}
  else if(d.qmsg){const c=state.chat;sendMsg(c.u,c.ong,"u",d.qmsg);render()}
  else if(d.sel){state.sel=d.sel;render()}
+ else if(d.geo){const o=byId(d.geo),b=t;if(!navigator.geolocation){toast("Este navegador não informa a localização.");return}if(b){b.disabled=true;b.textContent="Gravando..."}
+  navigator.geolocation.getCurrentPosition(p=>{store.update("ongs",o.id,{geo:{lat:Math.round(p.coords.latitude*1e5)/1e5,lng:Math.round(p.coords.longitude*1e5)/1e5}});toast("Localização de "+o.nome+" gravada");render()},
+  err=>{if(b){b.disabled=false;b.textContent="Gravar a localização daqui"}toast(GEO_ERRO(err))},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
  else if(d.approve){const o=byId(d.approve);store.update("ongs",o.id,{status:"verificado",nota:inspScore(o.id)});toast("Selo concedido a "+o.nome);render()}
  else if(d.pend){const o=byId(d.pend);store.update("ongs",o.id,o.status==="pendente"?{pendDoc:true,status:"inspecao"}:{pendDoc:true});toast("Pedido registrado. "+o.nome+" vê o aviso no painel da instituição.");render()}
 });
