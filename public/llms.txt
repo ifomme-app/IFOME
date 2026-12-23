@@ -45,6 +45,7 @@ Já cadastramos duas ONGs parceiras, validadas e em operação: @sejasoldado (ht
 - Abrir duas janelas: uma doação feita numa aparece na outra em até 3 segundos.
 - Ver a inspeção de 8 itens que dá o selo de ONG verificada.
 - Ligar a localização do celular e ver as ONGs da mais perto para a mais longe. Sem GPS, o CEP acha o bairro e põe as ONGs dele primeiro.
+- Instalar o IFOMME na tela inicial do celular ou do computador, como app e sem loja (PWA), pelo botão Instalar o app. No iPhone, pelo Safari: Compartilhar e Adicionar à Tela de Início. Ainda não está na App Store nem no Google Play.
 
 ## O que o IFOMME não faz
 
