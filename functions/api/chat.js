@@ -80,6 +80,8 @@ const CONHECIMENTO = [
   "abre como app, sem loja (é um PWA). O botão Instalar o app fica no topo do",
   "aplicativo. No iPhone: abrir no Safari, tocar em Compartilhar e em",
   "Adicionar à Tela de Início. No Android: menu do Chrome e Instalar app.",
+  "No Android também dá para baixar o app (APK) em Instalar o app: abrir o",
+  "arquivo e, se o Android pedir, permitir instalar apps desta fonte.",
   "Ainda não está na App Store nem no Google Play.",
   "",
   "REGRAS E SEGURANÇA JURÍDICA",

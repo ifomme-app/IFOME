@@ -15,3 +15,12 @@
 
 /manifest.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
+
+/.well-known/assetlinks.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/app/ifomme.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="IFOMME.apk"
+  Cache-Control: no-cache

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.ifomme",
+      "sha256_cert_fingerprints": [
+        "8B:3C:56:D0:5E:A7:BC:D8:84:94:7A:E4:44:B9:8C:65:42:62:A6:03:0B:0F:65:B8:09:B1:C7:B4:B9:83:3D:CB"
+      ]
+    }
+  }
+]

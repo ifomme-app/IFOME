@@ -997,13 +997,15 @@ function instUI(){document.querySelectorAll("[data-instalar]").forEach(b=>{b.hid
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEvt=e;instUI()});
 window.addEventListener("appinstalled",()=>{instEvt=null;instUI();closeLayer();toast("IFOMME instalado na tela inicial.")});
 function instalar(){
- if(instEvt){const e=instEvt;instEvt=null;e.prompt();e.userChoice.finally(instUI);return}
  const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
+ if(instEvt&&!and){const e=instEvt;instEvt=null;e.prompt();e.userChoice.finally(instUI);return}
  const passos=ios?["Abra ifomme.pages.dev no Safari.","Toque em Compartilhar, o quadrado com a seta para cima. Se ele não aparecer, toque antes no botão ⋯.","Toque em Adicionar à Tela de Início e depois em Adicionar."]
   :and?["Abra ifomme.pages.dev no Chrome.","Toque no menu ⋮, no canto de cima.","Toque em Instalar app ou em Adicionar à tela inicial."]
   :["Abra ifomme.pages.dev no Chrome ou no Edge.","Clique no ícone de instalar, no fim da barra de endereço. Se não aparecer, abra o menu ⋮ e procure Instalar."];
- drawer(`<h2 style="font-size:22px;margin:0">Instalar o IFOMME</h2><p class="muted" style="margin:0">O IFOMME vira um ícone na tela inicial e abre como app, sem loja. É o mesmo site: atualiza sozinho e quase não ocupa espaço.</p><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px">${passos.map(t=>`<li>${t}</li>`).join("")}</ol>`)}
-document.addEventListener("click",e=>{if(e.target.closest("[data-instalar]"))instalar()});
+ const lista=and&&instEvt?`<button class="btn" type="button" data-instalar-chrome style="align-self:flex-start">Instalar pelo Chrome</button>`:`<ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px">${passos.map(t=>`<li>${t}</li>`).join("")}</ol>`;
+ const apk=and?`<div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:17px">Ou baixe o app Android (APK)</h3><p class="muted" style="margin:0">Arquivo de 1,1 MB, assinado pelo IFOMME. Depois de baixar, abra o arquivo. Se o Android pedir, permita instalar apps desta fonte.</p><a class="btn ghost" href="/app/ifomme.apk" download="IFOMME.apk" style="align-self:flex-start;text-decoration:none">Baixar o APK</a></div>`:"";
+ drawer(`<h2 style="font-size:22px;margin:0">Instalar o IFOMME</h2><p class="muted" style="margin:0">O IFOMME vira um ícone na tela inicial e abre como app, sem loja. É o mesmo site: atualiza sozinho e quase não ocupa espaço.</p>${lista}${apk}`)}
+document.addEventListener("click",e=>{if(e.target.closest("[data-instalar]"))instalar();else if(e.target.closest("[data-instalar-chrome]")&&instEvt){const ev=instEvt;instEvt=null;closeLayer();ev.prompt();ev.userChoice.finally(instUI)}});
 instUI();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
 window.addEventListener("hashchange",route);route();boot();
