@@ -126,6 +126,7 @@ h1,h2,h3,.logo b,.mobilelogo{font-weight:900}
 .panel,.post,.ong,.stat,.match,.qitem{border-color:var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .post.urgent{border-color:var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05),inset 4px 0 0 var(--brand)}
 .avatar{border-radius:50%}
+#perto:empty{display:none}.perto{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px;display:flex;flex-direction:column;gap:12px}.perto h2{font-size:19px;margin:0;display:flex;align-items:center;gap:6px}.perto h2 svg{color:var(--brand)}.perto h3{font-size:15px;margin:2px 0 -4px}.perto-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.perto-onde{font-size:13px;color:var(--muted);border:0;background:none;padding:0;text-decoration:underline;cursor:pointer}.perto-cep{display:flex;gap:8px}.perto-cep .inp{flex:1;min-width:0}.perto-resumo{display:flex;gap:6px;flex-wrap:wrap}.perto-resumo span{background:var(--brand-soft);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}.radar{width:100%;height:auto;display:block;background:var(--sunk);border-radius:10px}.radar g[data-ong]{cursor:pointer}.perto-lista{display:flex;flex-direction:column}.perto-item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.perto-item:last-child{border-bottom:0}.perto-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:12.5px;display:grid;place-items:center}.perto-txt{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;color:inherit}.perto-txt b{display:block;line-height:1.3}.perto-txt small{color:var(--muted);font-size:12.5px}.perto-item .btn{flex:none;text-decoration:none}
 .addr{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);border:0;background:none;padding:0}
 .addr b{color:var(--ink);font-size:14px}
 .addr svg{color:var(--brand)}
@@ -359,6 +360,7 @@ label.chip input{accent-color:var(--brand)}
         <button class="iconbtn" data-go="conta" type="button" aria-label="Minha conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
       </div>
       <nav class="infolinks" aria-label="Sobre o projeto"><a href="/sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Sobre o IFOMME</a><a href="/quem-fez"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg>Quem fez</a><button type="button" data-instalar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar o app</button></nav>
+      <div id="perto"></div>
       <p class="prova">Finalista do Hack Brasil 2026 · Cultura &amp; economia criativa · <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15224.htm">Ler a Lei 15.224/2025</a> · <a href="https://github.com/ifomme-app/IFOME">Ver código no GitHub (MIT)</a></p>
       <p class="prova" id="ong-parceira">Já cadastramos duas ONGs parceiras, validadas e em operação: <a href="https://www.instagram.com/sejasoldado/" rel="noopener" target="_blank">@sejasoldado</a> e <a href="https://www.instagram.com/lacosdafraternidade/" rel="noopener" target="_blank">@lacosdafraternidade</a>. Temos planos de expansão.</p>
       <p class="prova">No Brasil, 55 milhões de toneladas de comida vão para o lixo por ano (Pacto Contra a Fome) e existem 879 mil organizações sociais (IPEA).</p>
@@ -510,7 +512,7 @@ ${donsPanel(o.id)}
  <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="mCol" ${o.coleta?"checked":""}> Fazemos coleta no endereço do doador</label>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-savedesc="${o.id}">Salvar dados</button><button class="btn ghost" data-go="mural">Publicar no mural</button><button class="btn ghost" data-go="chat">Atender doadores</button></div></div>`}
 function render(){pickView();MINE=allDon().filter(d=>d.u===meKey()).concat(LEG).sort((a,b)=>(a.ts||0)-(b.ts||0));const b=(pending()?`<div class="sample" role="status">Seu pedido de acesso como ${TIPON[myReq().tipo]||"perfil"} aguarda aprovação da equipe. Enquanto isso, você usa o app como doador.</div>`:"")+(state.offline?'<div class="sample" role="status">Banco de dados indisponível nesta visualização. O que você fizer aqui não será salvo.</div>':state.msg?`<div class="sample" role="status">${esc(state.msg)}</div>`:"");
- $("#view").innerHTML=b+(ready?onb()+({mural:vMural,doar:vDoar,ongs:vOngs,chat:vChat,inspecao:vInsp,impacto:vImp,minhaong:vMinha,equipe:vEquipe,conta:vConta,apoiar:vApoiar})[state.view]():'<div class="panel muted">Carregando dados do IFOMME…</div>');renderNav();chatBottom();gameTick()}
+ $("#view").innerHTML=b+(ready?onb()+({mural:vMural,doar:vDoar,ongs:vOngs,chat:vChat,inspecao:vInsp,impacto:vImp,minhaong:vMinha,equipe:vEquipe,conta:vConta,apoiar:vApoiar})[state.view]():'<div class="panel muted">Carregando dados do IFOMME…</div>');{const pe=$("#perto");if(pe)pe.innerHTML=ready&&state.view==="mural"?pertoBloco():""}renderNav();chatBottom();gameTick()}
 function soft(){saveWiz();const a=document.activeElement,aid=a&&a.id,keep={};["cText","obs","cOng","cTipo","chatIn","mDesc","mHor","mPix","ni","nm","nc","repOng",...[...document.querySelectorAll("[id^=nt_]")].map(e=>e.id)].forEach(k=>{const e=document.getElementById(k);if(e)keep[k]=e.value});render();for(const k in keep){const e=document.getElementById(k);if(e&&keep[k])e.value=keep[k]}if(aid&&aid!=="q"){const e=document.getElementById(aid);e&&e.focus()}}
 function chatBottom(){const m=document.getElementById("msgs");if(m)m.scrollTop=m.scrollHeight}
 /* ---------- banco de dados ---------- */
@@ -592,19 +594,57 @@ function events(){if(!ready)return [];const ev=[],r=role(),me=meKey();
 function impCard(){if(!navFor().includes("impacto"))return "";const n=MINE.length;return `<div class="panel impact"><span class="label">Sua ponte até agora</span>${n?`<div class="big num" style="margin-top:8px">${n} ${n===1?"doação":"doações"}</div><p style="margin:6px 0 12px;opacity:.9">ajudaram cerca de ${MINE.reduce((s,d)=>s+impacto(d),0)} pessoas (estimativa).</p><button class="btn sm ghost" data-go="impacto">Acompanhar entregas</button>`:`<p style="margin:8px 0 12px;font-family:var(--display);font-weight:800;font-size:19px;line-height:1.2">Faça sua primeira doação e acompanhe cada etapa.</p><button class="btn sm ghost" data-go="doar">Quero doar</button>`}</div>`}
 function canDel(p){const r=role();return r==="equipe"||(r==="ong"&&p.ong===myOng())}
 function exPanel(){const n=ONGS.filter(o=>o.exemplo).length+POSTS.filter(p=>p.exemplo).length;if(!n)return "";return `<div class="panel"><h3 style="font-size:17px;margin-bottom:4px">Dados de exemplo</h3><p class="muted" style="margin:0 0 12px;font-size:13.5px">Há ${n} registros fictícios de demonstração (instituições e publicações marcadas como Exemplo). Apague antes de cadastrar instituições reais.</p><button class="btn ghost" data-purge="1">${state.purge?"Confirmar: apagar os "+n+" registros":"Apagar dados de exemplo"}</button></div>`}
+/* ---------- Perto de você: bloco no topo da tela inicial ---------- */
+const PERTO_KM=15,PIN='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
+function ligarGps(b,quieto){if(!navigator.geolocation){quieto||toast("Este navegador não informa a localização. Use o CEP.");return}
+ if(b){b.disabled=true;b.dataset.txt=b.textContent;b.textContent="Procurando sua localização..."}
+ navigator.geolocation.getCurrentPosition(p=>{setPos({lat:Math.round(p.coords.latitude*1e3)/1e3,lng:Math.round(p.coords.longitude*1e3)/1e3,ts:Date.now()});if(!quieto){closeLayer();toast("Localização ligada. O que está perto aparece primeiro.")}render()},
+ err=>{if(b){b.disabled=false;b.textContent=b.dataset.txt||"Ver o que tem perto de mim"}quieto||toast(GEO_ERRO(err))},{enableHighAccuracy:false,timeout:15000,maximumAge:600000})}
+function gpsAuto(){if(!navigator.permissions||!navigator.geolocation)return;navigator.permissions.query({name:"geolocation"}).then(s=>{if(s.state==="granted")ligarGps(null,true)}).catch(()=>{})}
+async function buscarCepLocal(v){const c=String(v||"").replace(/\D/g,"");if(c.length!==8){toast("O CEP tem 8 números");return false}
+ try{const r=await fetch("/api/cep/"+c,{credentials:"same-origin"});const d=await r.json();if(!r.ok)throw new Error(d.erro||"CEP não encontrado");
+  if(!d.bairro){toast("Achamos "+d.cidade+", mas este CEP não informa o bairro. Toque em mudar e digite o bairro.");return false}
+  state.local=d.bairro;savePrefs();closeLayer();toast("Bairro "+d.bairro+", "+d.cidade+". As ONGs dele aparecem primeiro.");render();return true}catch(err){toast(err.message||"Não deu para buscar o CEP agora");return false}}
+const necReal=o=>o.needs.filter(n=>n&&n.i&&n.i!=="Necessidades a confirmar");
+function radar(os){const pts=os.map((o,i)=>{const g=o.geo,k=kmDe(o);if(!g||k==null)return null;return {o,i,k,dx:(g.lng-POS.lng)*Math.cos(POS.lat*Math.PI/180)*111.32,dy:(g.lat-POS.lat)*110.57}}).filter(Boolean);
+ if(!pts.length)return "";const maxK=Math.max(0.4,...pts.map(p=>p.k)),A={0.5:[0.25,0.5],1:[0.5,1],2:[1,2],3:[1,2,3],5:[1,3,5],10:[2,5,10],15:[5,10,15]},E=[0.5,1,2,3,5,10,15].find(v=>v>=maxK)||15,W=340,H=230,cx=W/2,cy=H/2,R=102,rs=v=>R*Math.sqrt(Math.min(v,E)/E);
+ const lb=v=>v<1?Math.round(v*1000)+" m":String(v).replace(".",",")+" km";
+ return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa simples: você no centro e ${pts.length} ${pts.length===1?"ONG":"ONGs"} em volta, até ${lb(E)}">
+ ${A[E].map(v=>{const r=rs(v);return `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" style="fill:none;stroke:var(--line);stroke-width:1.5" stroke-dasharray="3 4"/><text x="${(cx+r*0.72+3).toFixed(1)}" y="${(cy-r*0.72).toFixed(1)}" style="fill:var(--muted);font-size:10px">${lb(v)}</text>`}).join("")}
+ <text x="12" y="20" style="fill:var(--muted);font-size:10px;font-weight:700">N ↑</text>
+ ${pts.map(p=>{const d=Math.hypot(p.dx,p.dy)||1,f=rs(p.k)/d,x=cx+p.dx*f,y=cy-p.dy*f;return `<g data-ong="${p.o.id}"><title>${esc(p.o.nome)}, ${fmtKm(p.k)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" style="fill:var(--brand);stroke:var(--surface);stroke-width:2.5"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" style="fill:var(--brand-ink);font-size:12.5px;font-weight:800">${p.i+1}</text></g>`}).join("")}
+ <circle cx="${cx}" cy="${cy}" r="7" style="fill:#2563EB;stroke:#fff;stroke-width:2.5"/><text x="${cx}" y="${cy-13}" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:800;paint-order:stroke;stroke:var(--sunk);stroke-width:4px">Você</text></svg>`}
+function pertoBloco(){const ex=o=>o.exemplo?' <span class="pill p-neutral">Exemplo</span>':"";
+ if(!POS&&!state.local)return `<section class="perto" aria-labelledby="pertoT"><h2 id="pertoT">${PIN}Perto de você</h2>
+  <p class="muted" style="margin:0">Veja num toque as ONGs do seu bairro, o que elas estão precisando e os mutirões perto de você.</p>
+  <button class="btn" type="button" data-gps style="justify-content:center">${PIN}Ver o que tem perto de mim</button>
+  <form class="perto-cep" data-cepform><input class="inp" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Ou digite seu CEP" aria-label="CEP"><button class="btn ghost" type="submit">Buscar</button></form>
+  <p class="muted" style="margin:0;font-size:12.5px">A sua localização fica só neste aparelho. Ninguém vê onde você está: o app mostra só a distância até as ONGs.</p></section>`;
+ const todas=ONGS.slice().sort(near),lista=POS?todas.filter(o=>{const k=kmDe(o);return k!=null&&k<=PERTO_KM}):todas.filter(o=>sameB(o));
+ const topo=`<div class="perto-top"><h2 id="pertoT">${PIN}Perto de você</h2><button class="perto-onde" type="button" data-open="local">${POS?"Pela sua localização":"Bairro "+esc(state.local)} · mudar</button></div>`;
+ if(!lista.length){const k0=POS?todas.map(o=>({o,k:kmDe(o)})).filter(x=>x.k!=null).sort((a,b)=>a.k-b.k)[0]:null;
+  return `<section class="perto" aria-labelledby="pertoT">${topo}<p style="margin:0">${POS?`Ainda não tem ONG no IFOMME a até ${PERTO_KM} km de você.${k0?` A mais perto é a <b>${esc(k0.o.nome)}</b>, ${fmtKm(k0.k)}.`:""}`:`Ainda não tem ONG do IFOMME no bairro ${esc(state.local)}.`}</p>
+  <p class="muted" style="margin:0">Conhece uma ONG séria por aqui? Indique, e a equipe IFOMME vai até ela fazer a inspeção.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-open="indicar">Indicar uma ONG daqui</button>${POS?"":`<button class="btn ghost" type="button" data-gps>${PIN}Usar o GPS</button>`}<button class="btn ghost" type="button" data-go="ongs">Ver todas as ONGs</button></div></section>`}
+ const top=lista.slice(0,5),nNec=lista.reduce((t,o)=>t+necReal(o).length,0);
+ const urg=lista.flatMap(o=>necReal(o).filter(n=>n.urg).map(n=>({o,n}))),rr=[],mx=Math.max(0,...lista.map(o=>necReal(o).length));for(let r=0;r<mx;r++)lista.forEach(o=>{const n=necReal(o).filter(x=>!x.urg)[r];if(n)rr.push({o,n})});const nec=urg.concat(rr).slice(0,4);
+ const evs=POSTS.filter(p=>p.tipo==="evento"&&lista.some(o=>o.id===p.ong)).slice(0,2);
+ const ids=new Set(lista.map(o=>o.id)),doac=allDon().filter(d=>ids.has(d.ong)).length;
+ return `<section class="perto" aria-labelledby="pertoT">${topo}
+  <div class="perto-resumo"><span>${lista.length} ${lista.length===1?"ONG":"ONGs"}</span><span>${nNec} ${nNec===1?"pedido aberto":"pedidos abertos"}</span>${doac?`<span>${doac} ${doac===1?"doação registrada":"doações registradas"}</span>`:""}</div>
+  ${POS?radar(top):""}
+  <div class="perto-lista">${top.map((o,i)=>`<div class="perto-item"><span class="perto-n">${i+1}</span><button type="button" class="perto-txt" data-ong="${o.id}"><b>${esc(o.nome)}${ex(o)}</b><small>${esc(o.causa)} · ${dist(o)}${o.status==="verificado"?" · ✓ verificada":""}</small></button>${o.geo&&Number.isFinite(o.geo.lat)?`<a class="btn sm ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=${o.geo.lat},${o.geo.lng}" target="_blank" rel="noopener">Como chegar</a>`:""}</div>`).join("")}</div>
+  ${nec.length?`<h3>Precisam agora</h3><div class="perto-lista">${nec.map(({o,n})=>`<div class="perto-item"><div class="perto-txt"><b>${esc(n.i)}${n.urg?' <span class="pill p-crit">urgente</span>':""}</b><small>${esc(o.nome)} · ${dist(o)}</small></div><button class="btn sm" type="button" data-quick="${o.id}|${esc(n.c)}">Doar</button></div>`).join("")}</div>`:""}
+  ${evs.length?`<h3>Mutirões e eventos</h3><div class="perto-lista">${evs.map(p=>{const o=byId(p.ong),t=String(p.t||"");return `<div class="perto-item"><button type="button" class="perto-txt" data-ong="${o.id}"><b>${esc(t.length>90?t.slice(0,88)+"…":t)}</b><small>${esc(o.nome)} · ${dist(o)}</small></button></div>`}).join("")}</div>`:""}
+  <p class="muted" style="margin:0;font-size:12.5px">Para a segurança de todos, pessoas nunca aparecem no mapa, só as ONGs.</p></section>`}
 function formLocal(){drawer(`<h2 style="font-size:22px">Onde você está?</h2><p class="muted" style="margin:0">Assim as instituições mais perto de você aparecem primeiro.</p>
  <div style="display:flex;flex-direction:column;gap:8px"><button class="btn" type="button" id="gpsOn">${POS?"Atualizar minha localização":"Usar a localização do celular"}</button>${POS?'<button class="btn ghost" type="button" id="gpsOff">Desligar a localização</button>':""}
  <p class="muted" style="margin:0;font-size:13px">A sua localização fica só neste aparelho. O IFOMME não guarda nem mostra onde você está, e mostra só a distância até as ONGs.</p></div>
  <form id="fCep" style="display:flex;flex-direction:column;gap:8px"><div class="field"><label for="cep">Sem GPS? Digite o seu CEP</label><input class="inp" id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"></div><button class="btn ghost" type="submit">Achar meu bairro</button></form>
  <form id="fLoc" style="display:flex;flex-direction:column;gap:12px"><div class="field"><label for="lb">Bairro</label><input class="inp" id="lb" value="${esc(state.local||"")}" placeholder="Ex.: Capão Redondo" maxlength="60"></div><button class="btn" type="submit">Salvar</button></form>`);
- $("#gpsOn").addEventListener("click",e=>{const b=e.currentTarget;if(!navigator.geolocation){toast("Este navegador não informa a localização. Use o CEP ou o bairro.");return}b.disabled=true;b.textContent="Procurando sua localização...";
-  navigator.geolocation.getCurrentPosition(p=>{setPos({lat:Math.round(p.coords.latitude*1e3)/1e3,lng:Math.round(p.coords.longitude*1e3)/1e3,ts:Date.now()});closeLayer();toast("Localização ligada. As ONGs mais perto aparecem primeiro.");render()},
-  err=>{b.disabled=false;b.textContent="Usar a localização do celular";toast(GEO_ERRO(err))},{enableHighAccuracy:false,timeout:15000,maximumAge:600000})});
+ $("#gpsOn").addEventListener("click",e=>ligarGps(e.currentTarget));
  const off=$("#gpsOff");if(off)off.addEventListener("click",()=>{setPos(null);closeLayer();toast("Localização desligada e apagada deste aparelho");render()});
- $("#fCep").addEventListener("submit",async e=>{e.preventDefault();const c=$("#cep").value.replace(/\D/g,"");if(c.length!==8){toast("O CEP tem 8 números");return}
-  try{const r=await fetch("/api/cep/"+c,{credentials:"same-origin"});const d=await r.json();if(!r.ok)throw new Error(d.erro||"CEP não encontrado");
-   if(!d.bairro){toast("Achamos "+d.cidade+", mas este CEP não informa o bairro. Digite o bairro abaixo.");return}
-   state.local=d.bairro;savePrefs();closeLayer();toast("Bairro "+d.bairro+", "+d.cidade+". As ONGs dele aparecem primeiro.");render()}catch(err){toast(err.message||"Não deu para buscar o CEP agora")}});
+ $("#fCep").addEventListener("submit",e=>{e.preventDefault();buscarCepLocal($("#cep").value)});
  $("#fLoc").addEventListener("submit",e=>{e.preventDefault();state.local=$("#lb").value.trim();savePrefs();closeLayer();toast(state.local?"Bairro salvo":"Bairro removido");render()})}
 
 /* ---------- jornada: níveis, XP e missões (tudo calculado de ações reais) ---------- */
@@ -701,14 +741,14 @@ function vMural(){
   const urg=ONGS.flatMap(o=>o.needs.filter(n=>n.urg).map(n=>({o,n}))).sort((a,b)=>near(a.o,b.o));
   const tot=MINE.length;
   const perto=ONGS.slice().sort(near),rl=role(),canPost=rl==="ong"||rl==="equipe",postOngs=rl==="ong"?ONGS.filter(o=>o.id===myOng()):ONGS;
-  return `${onb()?"":lead(true)}${VIDEO_CARD}${missionBanner()}<button class="addr" type="button" data-open="local"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${POS?"<b>Localização ligada</b>: ONGs mais perto primeiro":state.local?`Doando a partir de <b>${esc(state.local)}</b>`:"<b>Use sua localização</b> para ver quem está perto"} ▾</button>
+  return `${onb()?"":lead(true)}${VIDEO_CARD}${missionBanner()}
   <div class="rowscroll" aria-label="Categorias de doação">${CATS.map(c=>`<button class="circ" type="button" data-catgo="${c.k}"><span class="c">${svg(c.i)}</span>${c.n.split(" ")[0]}</button>`).join("")}</div>
   <div class="rowscroll" aria-label="Campanhas">${campBanners()}
    <button class="banner" data-catgo="roupas" style="background:var(--brand);color:var(--brand-ink)"><i></i><i></i><b>Doe agasalhos</b><span>Cobertores e roupas de frio em bom estado para quem mais precisa.</span></button>
    <button class="banner" data-catgo="alimentos" style="background:#0B6B54"><i></i><i></i><b>Alimento não é lixo</b><span>Doe excedentes dentro da validade, com segurança jurídica.</span></button>
    <button class="banner" data-catgo="voluntariado" style="background:#3A4FA0"><i></i><i></i><b>Doe 2 horas</b><span>Seja voluntário em uma instituição perto de você.</span></button>
   </div>
-  <div class="sec"><h2>ONGs perto de você</h2><button data-go="ongs">Ver todas</button></div>
+  <div class="sec"><h2>Todas as ONGs</h2><button data-go="ongs">Ver todas</button></div>
   <div class="lojas">${perto.slice(0,6).map(loja).join("")||'<div class="panel muted">Nenhuma ONG cadastrada ainda. Cadastre a primeira na aba ONGs e ela aparece aqui.</div>'}</div>
   <div class="sec"><h2>Mural de ações</h2><button data-go="doar">Quero doar</button></div>
   <div class="muralgrid"><div class="feed">
@@ -1006,6 +1046,9 @@ function instalar(){
  const apk=and?`<div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:17px">Ou baixe o app Android (APK)</h3><p class="muted" style="margin:0">Arquivo de 1,1 MB, assinado pelo IFOMME. Depois de baixar, abra o arquivo. Se o Android pedir, permita instalar apps desta fonte.</p><a class="btn ghost" href="/app/ifomme.apk" download="IFOMME.apk" style="align-self:flex-start;text-decoration:none">Baixar o APK</a></div>`:"";
  drawer(`<h2 style="font-size:22px;margin:0">Instalar o IFOMME</h2><p class="muted" style="margin:0">O IFOMME vira um ícone na tela inicial e abre como app, sem loja. É o mesmo site: atualiza sozinho e quase não ocupa espaço.</p>${lista}${apk}`)}
 document.addEventListener("click",e=>{if(e.target.closest("[data-instalar]"))instalar();else if(e.target.closest("[data-instalar-chrome]")&&instEvt){const ev=instEvt;instEvt=null;closeLayer();ev.prompt();ev.userChoice.finally(instUI)}});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-gps]");if(g){e.preventDefault();ligarGps(g)}});
+document.addEventListener("submit",e=>{const f=e.target.closest("[data-cepform]");if(f){e.preventDefault();const b=f.querySelector("button");b.disabled=true;buscarCepLocal(f.elements.cep.value).finally(()=>{b.disabled=false})}});
+gpsAuto();
 instUI();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
 window.addEventListener("hashchange",route);route();boot();

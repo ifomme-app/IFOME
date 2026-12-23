@@ -44,7 +44,7 @@ Já cadastramos duas ONGs parceiras, validadas e em operação: @sejasoldado (ht
 - Conversar com a ONG no chat do app.
 - Abrir duas janelas: uma doação feita numa aparece na outra em até 3 segundos.
 - Ver a inspeção de 8 itens que dá o selo de ONG verificada.
-- Ligar a localização do celular e ver as ONGs da mais perto para a mais longe. Sem GPS, o CEP acha o bairro e põe as ONGs dele primeiro.
+- Ver, no topo da tela inicial (bloco Perto de você), as ONGs a até 15 km num mapa simples, com você no centro, o que cada uma precisa agora e os mutirões perto. Um toque liga a localização do celular. Sem GPS, o CEP acha o bairro e mostra as ONGs dele.
 - Instalar o IFOMME na tela inicial do celular ou do computador, como app e sem loja (PWA), pelo botão Instalar o app. No iPhone, pelo Safari: Compartilhar e Adicionar à Tela de Início. Ainda não está na App Store nem no Google Play.
 - Baixar o app Android (APK) direto do site, sem Google Play: https://ifomme.pages.dev/app/ifomme.apk. Ele abre o mesmo IFOMME em tela cheia (Trusted Web Activity) e se atualiza junto com o site.
 
